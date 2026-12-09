@@ -199,6 +199,10 @@ details.more p{color:inherit}
 .links a.navbtn{background:var(--tw);color:#F2F5FF;margin-inline-start:6px}
 .links a.navbtn:hover{background:#43427a;color:#F2F5FF}
 @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.wm{height:auto;display:block;max-width:100%}
+.wm-row{margin-top:18px}
+.wm-light{filter:brightness(0) invert(1)}
+:root[data-theme=dark] .meet .wm{filter:none}
 /* footer */
 footer{background:#2e2d58;color:#D5D4FF;font-size:15px}
 footer .fg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
@@ -302,7 +306,7 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
         <div class="pgrid" id="pgrid"></div>
         <p style="margin-top:20px">I keep learning in psychology, emotional well-being and neuroscience, so I can make these ideas practical and easy to use.</p>
       </details>
-      <p class="welcome">Together, Positively Sensitive.</p>
+      <p class="wm-row"><img class="wm " src="wordmark.png" width="508" height="156" alt="Together, Positively Sensitive" style="width:min(300px,80%)"></p>
     </div>
   </div>
 </section>
@@ -436,7 +440,7 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
           <li>Responding to the people you love from understanding, not exhaustion.</li>
         </ul>
         <p>Not a different woman. You, at home within yourself.</p>
-        <p style="font-family:'Meow Script',cursive;font-size:42px;line-height:1.2;color:#F2F5FF">Together, Positively Sensitive.</p>
+        <p class="wm-row"><img class="wm wm-light" src="wordmark.png" width="508" height="156" alt="Together, Positively Sensitive" style="width:min(300px,80%)"></p>
       </div>
     </div>
     <div class="row">
@@ -485,7 +489,7 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
   <div class="wrap">
     <div class="fg">
       <div>
-        <b>Together, Positively Sensitive</b>
+        <p class="wm-row" style="margin:0"><img class="wm wm-light" src="wordmark.png" width="508" height="156" alt="Together, Positively Sensitive" style="width:220px"></p>
         <p style="margin-top:6px">Elham Abdelsalam</p>
         <p>Encouragement. Self-understanding. Reparenting. Self-compassion.</p>
         <p>Helping highly sensitive women stop blaming themselves and feel at home within themselves.</p>

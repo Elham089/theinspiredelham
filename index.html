@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Together, Positively Sensitive</title>
-<meta name="claude:search" content="A one-page website for a coaching practice for highly sensitive women, covering the coach's approach, a single session, a six-session journey and a signed Arabic book of letters to the inner child. It opens on a hand-painted twilight watercolour scene of a woman and a little girl sitting together under a moon, in soft blues and lilacs. Visitors read the offers, browse frequently asked questions and send an enquiry through a gentle contact form. Similar to a personal coaching or therapy practice homepage.">
+<meta name="claude:search" content="A one-page website for a coaching practice for highly sensitive women, covering the coach's approach, a single session, a six-session journey and a signed Arabic book of letters to the inner child. It opens on a soft watercolour peony background in pale pink and lavender, with the page's blues and lilacs carried below. Visitors read the offers, browse frequently asked questions and send an enquiry through a gentle contact form. Similar to a personal coaching or therapy practice homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE tender, unhurried, an occasion page that whispers rather than sells
    IDEA a hand-painted watercolour journal at dusk, with a letter tucked inside
-   PICTURE a twilight wash: moon, layered hills, a grown woman and a little girl sitting side by side
+   PICTURE the brand's own watercolour peony background, wordmark and logo kept in its corners
    COLOUR icy lilac ground, twilight blue fields, pale lavender support, dreamy blue accent
    TYPE Fraunces for headings, Nunito Sans for reading, Amiri for the Arabic book
    LAYOUT full-bleed painted hero with words in the quiet sky; stacked bands below; phone: words, then painting */
@@ -46,15 +46,16 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);ma
 .links a{flex:none;padding:10px 12px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:600;color:var(--soft)}
 .links a:hover{background:var(--lav);color:var(--ink)}
 /* hero */
-.hero{display:grid;background:#3d3c72;color:#F2F5FF;position:relative}
-.hero>*{grid-area:1/1}
-.hero svg{width:100%;height:100%;display:block}
-.hero .copy{align-self:start;padding:clamp(48px,7vw,96px) max(5vw,16px) 0;max-width:640px;position:relative;z-index:1}
-.hero .copy p{color:#e3e5ff}
-.hero .tag{font-size:21px;color:#D5D4FF;margin-bottom:22px}
+.hero{display:grid;background:#ecebff url(hero.jpg) right center/cover no-repeat;color:#2e2d58;position:relative}
+.hero .pic{display:none}
+.hero .copy{align-self:center;padding:clamp(48px,6vw,88px) max(5vw,16px);max-width:min(640px,50vw);position:relative;z-index:1}
+.hero h1{color:#3f3e78}
+.hero .copy p{color:#3a3966}
+.hero .tag{font-size:21px;color:#51508B;margin-bottom:22px}
 .hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-@media(min-width:761px){.hero{min-height:min(92svh,820px)}}
-@media(max-width:760px){.hero>*{grid-area:auto}.hero svg{height:300px}.hero .copy{padding-bottom:8px}}
+.hero .btn.ghost{color:#51508B;background:rgba(242,245,255,.6)}
+@media(min-width:761px){.hero{min-height:min(56.25vw,820px)}}
+@media(max-width:760px){.hero{background:linear-gradient(#F2F5FF,#e6e5ff)}.hero .copy{max-width:none;padding-bottom:28px}.hero .pic{display:block;aspect-ratio:16/9;background:url(hero.jpg) center/cover no-repeat}}
 /* opening questions */
 .open{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .open blockquote{margin:0;padding:28px 30px;background:var(--card);border:1px solid var(--line);border-radius:28px 28px 28px 6px;font-family:Fraunces,serif;font-size:22px;line-height:1.45}
@@ -165,8 +166,7 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
 @media(max-width:900px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}footer .fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:760px){.open,.two,.about,.book,.contact,.ogrid{grid-template-columns:minmax(0,1fr)}.portrait{position:static;max-width:340px;max-height:none}.cover{position:static;max-width:300px}.who{columns:1}}
 @media(max-width:560px){.pat,.dims,.pgrid,.fr,footer .fg{grid-template-columns:minmax(0,1fr)}.brand{font-size:17px}nav .wrap{flex-wrap:wrap;gap:4px}.links{margin-inline-start:0;width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}#stars circle{animation:none!important}}
-@keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -181,48 +181,10 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
 </nav>
 
 <header class="hero" id="home">
-  <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A watercolour twilight: a grown woman and a little girl sit side by side on a hill beneath a large soft moon.">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34336a"/><stop offset=".55" stop-color="#51508B"/><stop offset=".85" stop-color="#8197E5"/><stop offset="1" stop-color="#D5D4FF"/></linearGradient>
-      <radialGradient id="glow"><stop offset="0" stop-color="#F2F5FF" stop-opacity=".55"/><stop offset="1" stop-color="#D5D4FF" stop-opacity="0"/></radialGradient>
-      <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D5D4FF"/><stop offset="1" stop-color="#b6b8f2"/></linearGradient>
-      <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8197E5"/><stop offset="1" stop-color="#6d7fd0"/></linearGradient>
-      <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#51508B"/><stop offset="1" stop-color="#3a3970"/></linearGradient>
       <filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="26"/></filter>
-      <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/></filter>
     </defs>
-    <rect width="1200" height="760" fill="url(#sky)"/>
-    <g filter="url(#wc)" opacity=".5">
-      <ellipse cx="300" cy="180" rx="260" ry="70" fill="#6a69a6"/>
-      <ellipse cx="780" cy="300" rx="320" ry="60" fill="#9aa8ee" opacity=".6"/>
-      <ellipse cx="1050" cy="120" rx="180" ry="50" fill="#5e5d9c"/>
-    </g>
-    <g id="stars"></g>
-    <circle cx="905" cy="230" r="170" fill="url(#glow)"/>
-    <circle cx="905" cy="230" r="74" fill="#F2F5FF" filter="url(#wc)"/>
-    <circle cx="880" cy="215" r="14" fill="#D5D4FF" opacity=".7"/>
-    <circle cx="925" cy="252" r="9" fill="#D5D4FF" opacity=".6"/>
-    <path filter="url(#wc)" fill="url(#h1)" d="M-40 600 C160 540 320 560 520 590 S900 520 1240 560 V760 H-40Z"/>
-    <path filter="url(#wc)" fill="url(#h2)" d="M-40 660 C200 610 420 650 620 640 S980 560 1240 600 V760 H-40Z"/>
-    <path filter="url(#wc)" fill="url(#h3)" d="M-40 720 C240 690 500 700 700 670 C800 640 860 580 960 572 C1060 566 1150 600 1240 640 V760 H-40Z"/>
-    <path d="M700 670 C800 640 860 580 960 572 C1000 570 1040 575 1070 585" fill="none" stroke="#8197E5" stroke-width="3" opacity=".55"/>
-    <!-- grown woman, seated, side view -->
-    <g fill="#26255a">
-      <path d="M884 578 C880 540 888 506 906 494 C924 484 940 496 944 520 L948 578Z"/>
-      <circle cx="917" cy="474" r="19"/>
-      <path d="M900 466 C892 488 892 510 904 528 C896 506 898 486 908 470Z"/>
-      <path d="M940 548 C964 548 990 556 1000 578 L944 578Z"/>
-      <path d="M936 512 C952 520 962 534 964 548 L956 552 C950 538 942 528 930 522Z"/>
-    </g>
-    <!-- little girl, leaning in -->
-    <g fill="#26255a">
-      <path d="M966 580 C962 560 966 540 978 534 C992 528 1002 540 1002 560 L1004 582Z"/>
-      <circle cx="984" cy="520" r="12"/>
-      <path d="M994 512 C1004 512 1008 522 1002 530 C1000 522 996 516 990 515Z"/>
-      <circle cx="999" cy="510" r="5"/>
-      <path d="M966 548 C958 546 954 540 958 534 C962 540 966 542 972 542Z"/>
-    </g>
-    <rect width="1200" height="760" filter="url(#paper)"/>
   </svg>
   <div class="copy">
     <h1>Together, Positively Sensitive</h1>
@@ -230,10 +192,11 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
     <p>Welcome to a different kind of personal growth journey.</p>
     <p>You don't need to become less sensitive to feel stronger. You need to understand yourself differently.</p>
     <div class="row">
-      <a class="btn light" href="#work">Find your starting point</a>
-      <a class="btn light ghost" href="#book">The book</a>
+      <a class="btn" href="#work">Find your starting point</a>
+      <a class="btn ghost" href="#book">The book</a>
     </div>
   </div>
+  <div class="pic" role="img" aria-label="Soft watercolour peonies in pale pink and lavender, with the Together, Positively Sensitive wordmark and the Elham Abdelsalam logo"></div>
 </header>
 
 <section class="band">
@@ -568,10 +531,6 @@ document.getElementById('pgrid').innerHTML=prins.map((p,i)=>`<div><i>${i+1}</i><
 
 const faqs=[["Do I need to be highly sensitive to book a session?","No. Although my work primarily serves highly sensitive women, you don't need a formal identification or assessment to benefit from exploring emotional patterns, self-compassion, and childhood experiences."],["Is this psychotherapy?","No. My services are educational and coaching-based. They are not psychotherapy, psychiatric treatment, or a substitute for clinical mental health care. If you are experiencing significant psychological distress or need clinical assessment or treatment, an appropriately licensed mental health professional is the right person to contact."],["Do I need to prepare anything before my first session?","No formal preparation is required. It may help to reflect on what has been troubling you or what you would like to understand better, but you are welcome to arrive with no clear agenda."],["What is the difference between a single session and the six-session package?","A single session offers focused space to explore a current concern. The six-session package provides greater continuity and a structured opportunity to explore recurring patterns and practice new approaches over time."],["Can I book online?","Yes. Online sessions are available through Google Meet or Zoom. You will receive the meeting details after your booking is confirmed."],["Can I book an in-person session?","In-person sessions are available subject to scheduling and availability. Location details will be shared here soon."],["Are our conversations confidential?","Privacy and confidentiality are important principles in my work. Information shared during sessions is treated with care and is not shared without your consent, except where disclosure is legally required or necessary to address an immediate safety concern."],["Can I buy the book if I don't book a session?","Absolutely. The book is a standalone reading experience. You can order a signed copy without purchasing any coaching service."]];
 document.getElementById('faqList').innerHTML=faqs.map((q,i)=>`<details${i<2?' open':''}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
-
-const st=document.getElementById('stars');let seed=11;const r=()=>(seed=seed*16807%2147483647)/2147483647;
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-st.innerHTML=Array.from({length:60},(_,i)=>{const x=(r()*1200).toFixed(0),y=(r()*380).toFixed(0),rad=(r()*1.6+.5).toFixed(1);const anim=(!reduce&&i%5===0)?` style="animation:tw ${(3+r()*4).toFixed(1)}s ease-in-out infinite"`:'';return `<circle cx="${x}" cy="${y}" r="${rad}" fill="#F2F5FF" opacity="${(r()*.5+.35).toFixed(2)}"${anim}/>`}).join('');
 
 document.getElementById('yr').textContent=new Date().getFullYear();
 

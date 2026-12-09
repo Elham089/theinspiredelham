@@ -100,6 +100,14 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);ma
 .offers.peony{color:#24234a}
 .offers.peony .lede{color:#51508B}
 .offer{box-shadow:0 10px 30px rgba(81,80,139,.10)}
+/* meet elham: portrait panel as background */
+.meet{--ink:#24234a;--soft:#4a4975;--card:#ffffff;--line:#d5d4ff;--lav:#D5D4FF;color:#24234a;background:linear-gradient(rgba(237,238,254,0) 55%,#edeefe 97%) top/100% calc(49.6vw + 3px) no-repeat,url(meet-elham.jpg) top right/100% auto no-repeat,#edeefe}
+.meet h2,.meet h3{color:#3f3e78}
+.band.meet .big,:root .band.meet .big{color:#51508B}
+.meet .about{display:block}
+.meet .about>div{max-width:min(640px,54%)}
+.meet .about>div>h2{margin-top:clamp(0px,3vw,40px)}
+@media(max-width:760px){.meet{padding-top:calc(49.6vw + 28px)}.meet .about>div{max-width:none}}
 /* journey route */
 .route{list-style:none;margin:22px 0;padding:0;position:relative}
 .route::before{content:"";position:absolute;inset-inline-start:15px;top:16px;bottom:16px;width:3px;background:linear-gradient(#8197E5,#51508B);border-radius:3px}
@@ -245,17 +253,8 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
   </div>
 </section>
 
-<section class="band" id="about">
+<section class="band meet" id="about" aria-label="Meet Elham">
   <div class="wrap about">
-    <div class="portrait" aria-label="Space for Elham's portrait">
-      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Watercolour placeholder for a portrait photo">
-        <rect width="400" height="500" fill="#D5D4FF"/>
-        <g filter="url(#wc)"><circle cx="200" cy="190" r="120" fill="#8197E5" opacity=".45"/><ellipse cx="200" cy="470" rx="190" ry="120" fill="#51508B" opacity=".55"/></g>
-        <circle cx="200" cy="200" r="58" fill="#51508B" opacity=".75"/>
-        <path d="M90 500 C100 380 160 300 200 300 C240 300 300 380 310 500Z" fill="#51508B" opacity=".75"/>
-        <text x="200" y="440" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="18" fill="#F2F5FF">Your portrait here</text>
-      </svg>
-    </div>
     <div>
       <h2>Meet Elham Abdelsalam</h2>
       <p class="creds">Certified Encouragement Consultant · Positive Discipline Parent Educator · Mental Health Coach</p>

@@ -93,6 +93,13 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);ma
 .facts li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .offer .btn{margin-top:auto;align-self:flex-start}
 .offer .after{font-style:italic;color:#4a4975;margin-top:14px;font-size:16px}
+/* peony background bands (sections 3, 5, 7) */
+.peony{--ink:#24234a;--soft:#4a4975;--card:#ffffff;--line:#d5d4ff;--lav:#D5D4FF;--todo:#eef0ff;color:#24234a;background:linear-gradient(rgba(242,245,255,.42),rgba(242,245,255,.42)),#ecebff url(peony-bg.jpg) center/cover no-repeat}
+.peony h2,.peony h3{color:#3f3e78}
+.band.peony .big,:root .band.peony .big{color:#51508B}
+.offers.peony{color:#24234a}
+.offers.peony .lede{color:#51508B}
+.offer{box-shadow:0 10px 30px rgba(81,80,139,.10)}
 /* journey route */
 .route{list-style:none;margin:22px 0;padding:0;position:relative}
 .route::before{content:"";position:absolute;inset-inline-start:15px;top:16px;bottom:16px;width:3px;background:linear-gradient(#8197E5,#51508B);border-radius:3px}
@@ -219,7 +226,7 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
   </div>
 </section>
 
-<section class="band tint" id="understanding">
+<section class="band peony" id="understanding">
   <div class="wrap two">
     <div>
       <h2>Your journey starts with understanding</h2>
@@ -270,7 +277,7 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
   </div>
 </section>
 
-<section class="band offers" id="work">
+<section class="band offers peony" id="work">
   <div class="wrap">
     <h2>How I can support you</h2>
     <p class="lede">Your journey, your pace, your choice.</p>
@@ -381,7 +388,7 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
   </div>
 </section>
 
-<section class="band tint" id="approach">
+<section class="band peony" id="approach">
   <div class="wrap">
     <h2>My approach: a different way of looking at personal growth</h2>
     <div class="two" style="margin-top:10px">

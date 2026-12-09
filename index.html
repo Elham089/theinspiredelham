@@ -19,7 +19,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.015em;text-wrap:balance;margin:0 0 .5em}
 h1{font-size:clamp(36px,5.2vw,58px)}
@@ -41,7 +41,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 /* nav */
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
-.brand{font-family:Fraunces,serif;font-weight:600;font-size:19px;text-decoration:none;white-space:nowrap}
+.brand{display:block;line-height:0;text-decoration:none;flex:none}
+.brand img{height:52px;width:auto;display:block}
+:root[data-theme=dark] .brand img{filter:brightness(2.4) saturate(.8)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand img{filter:brightness(2.4) saturate(.8)}}
 .links{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
 .links a{flex:none;padding:10px 12px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:600;color:var(--soft)}
 .links a:hover{background:var(--lav);color:var(--ink)}
@@ -181,7 +184,7 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
 .sample{font-size:14px;color:var(--soft);margin-top:10px}
 @media(max-width:900px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}footer .fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:760px){.open,.two,.about,.book,.contact,.ogrid{grid-template-columns:minmax(0,1fr)}.portrait{position:static;max-width:340px;max-height:none}.cover{position:static;max-width:300px}.who{columns:1}}
-@media(max-width:560px){.pat,.dims,.pgrid,.fr,footer .fg{grid-template-columns:minmax(0,1fr)}.brand{font-size:17px}nav .wrap{flex-wrap:wrap;gap:4px}.links{margin-inline-start:0;width:100%}}
+@media(max-width:560px){.pat,.dims,.pgrid,.fr,footer .fg{grid-template-columns:minmax(0,1fr)}.brand img{height:44px}nav .wrap{flex-wrap:wrap;gap:4px}.links{margin-inline-start:0;width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -189,7 +192,7 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
 
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#home">Together, Positively Sensitive</a>
+    <a class="brand" href="#home" aria-label="Elham Abdelsalam, back to top"><img src="logo.png" width="402" height="162" alt="Elham Abdelsalam"></a>
     <div class="links">
       <a href="#home">Home</a><a href="#about">About</a><a href="#work">Work with me</a><a href="#book">The book</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </div>
@@ -212,7 +215,7 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
       <a class="btn ghost" href="#book">The book</a>
     </div>
   </div>
-  <div class="pic" role="img" aria-label="Soft watercolour peonies in pale pink and lavender, with the Together, Positively Sensitive wordmark and the Elham Abdelsalam logo"></div>
+  <div class="pic" role="img" aria-label="Soft watercolour peonies in pale pink and lavender, with the Together, Positively Sensitive wordmark"></div>
 </header>
 
 <section class="band">

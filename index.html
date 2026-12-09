@@ -178,6 +178,27 @@ textarea{min-height:120px;resize:vertical}
 button.btn{cursor:pointer;font:inherit;font-weight:700;justify-self:start}
 .msg{padding:14px 16px;border-radius:14px;background:var(--lav);display:none}
 .msg.on{display:block}
+/* gentle "read more" folds */
+details.more{border:0;margin:6px 0 14px}
+details.more>summary{display:inline-block;font-size:16px;font-weight:600;padding:8px 30px 8px 0;min-height:44px;color:var(--tw)}
+details.more>summary::after{top:2px;font-size:24px}
+details.more[open]>summary{margin-bottom:8px}
+details.more p{color:inherit}
+.offer details.more>summary{color:#51508B}
+:root[data-theme=dark] details.more>summary{color:#b9c3f5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) details.more>summary{color:#b9c3f5}}
+.peony details.more>summary,.meet details.more>summary,:root .peony details.more>summary,:root .meet details.more>summary{color:#51508B}
+/* three steps */
+.steps{list-style:none;counter-reset:s;padding:0;margin:26px 0 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--tw);color:#F2F5FF;font-weight:700;margin-bottom:12px}
+.steps b{display:block;font-size:19px;font-weight:600;margin-bottom:4px}
+.steps span{color:var(--soft);font-size:16px}
+.check.light>li::before{background:#D5D4FF}
+.final .check li{color:#e3e5ff;font-size:18px}
+.links a.navbtn{background:var(--tw);color:#F2F5FF;margin-inline-start:6px}
+.links a.navbtn:hover{background:#43427a;color:#F2F5FF}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
 /* footer */
 footer{background:#2e2d58;color:#D5D4FF;font-size:15px}
 footer .fg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
@@ -199,7 +220,7 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Elham Abdelsalam, back to top"><img src="logo.png" width="402" height="162" alt="Elham Abdelsalam"></a>
     <div class="links">
-      <a href="#home">Home</a><a href="#about">About</a><a href="#work">Work with me</a><a href="#book">The book</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#work">Work with me</a><a href="#book">The book</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="navbtn" href="#contact" data-pick="single">Book a session</a>
     </div>
   </div>
 </nav>
@@ -212,12 +233,12 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
   </svg>
   <div class="copy">
     <h1 class="wordmark"><img src="wordmark.png" width="508" height="156" alt="Together, Positively Sensitive"></h1>
-    <p class="tag">A space to understand yourself, embrace your sensitivity, and reclaim who you are.</p>
+    <p class="tag">Coaching for highly sensitive women who are tired of blaming themselves, and ready to feel at home within themselves.</p>
     <p>Welcome to a different kind of personal growth journey.</p>
     <p>You don't need to become less sensitive to feel stronger. You need to understand yourself differently.</p>
     <div class="row">
-      <a class="btn" href="#work">Find your starting point</a>
-      <a class="btn ghost" href="#book">The book</a>
+      <a class="btn" href="#contact" data-pick="single">Book a single session</a>
+      <a class="btn ghost" href="#work">Find your starting point</a>
     </div>
   </div>
   <div class="pic" role="img" aria-label="Soft watercolour peonies in pale pink and lavender"></div>
@@ -227,37 +248,29 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
   <div class="wrap open">
     <div>
       <h2>Have you ever felt that you experience everything a little more deeply?</h2>
-      <p>That you notice the slightest change in someone's tone, replay conversations long after they end, feel overwhelmed by situations others seem to handle effortlessly, or spend hours wondering whether you've said or done something wrong?</p>
-      <p>Perhaps you are the woman everyone considers strong, responsible, thoughtful, and capable. The one who understands everybody else's feelings, anticipates their needs, and tries hard not to disappoint anyone.</p>
-      <p>But behind that capable woman, there may be someone who feels exhausted, misunderstood, emotionally overwhelmed, or simply disconnected from herself.</p>
-      <p>You might have spent years believing that you are too sensitive, too emotional, too demanding, or never quite good enough.</p>
+      <p>That you notice the slightest change in someone's tone, replay conversations long after they end, or spend hours wondering whether you've said or done something wrong?</p>
+      <p>Perhaps you are the woman everyone considers strong and capable. The one who understands everybody else's feelings, and tries hard not to disappoint anyone. But behind her, there may be someone who feels exhausted, misunderstood, or simply disconnected from herself.</p>
+      <p>Often, the loudest voice in the room is the one inside: an inner critic that learned its rules when you were small. And it isn't fair that so many women learn to care for everyone except themselves.</p>
     </div>
     <div>
       <blockquote>
         <p>What if the problem isn't that there is something wrong with you?</p>
         <p>What if you've simply spent too much time learning how to adapt to the world and too little time learning how to feel safe being yourself?</p>
       </blockquote>
-      <p style="margin-top:26px">Welcome to Together, Positively Sensitive.</p>
-      <p>A space dedicated to helping highly sensitive women understand their emotional world, develop a kinder relationship with themselves, reconnect with their inner child, and build a life that feels more authentic and emotionally sustainable.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band peony" id="understanding">
-  <div class="wrap two">
-    <div>
-      <h2>Your journey starts with understanding</h2>
-      <p class="big">You are not a problem that needs fixing.</p>
-      <p>High sensitivity can influence the way you process emotions, perceive your surroundings, respond to relationships, and experience everyday situations.</p>
-      <p>For some women, this means noticing subtle details, feeling deeply connected to others, and having a rich inner world.</p>
-      <p>For others, it can also mean becoming easily overwhelmed, struggling with criticism, overthinking interactions, or finding it difficult to establish healthy boundaries.</p>
-      <p>Through encouragement, self-awareness, Adlerian psychology, and inner-child-informed approaches, you can begin exploring the beliefs and coping patterns that shape your relationship with yourself and others.</p>
-      <p><strong>The goal isn't to change your personality. It's to change the way you relate to yourself.</strong></p>
-    </div>
-    <div>
-      <p>And sometimes, what looks like sensitivity on the surface is intertwined with something deeper:</p>
-      <ul class="pat" id="patterns"></ul>
-      <p style="margin-top:20px">These patterns are not character flaws. They are experiences worth understanding.</p>
+      <p class="big" style="margin-top:26px">You are not a problem that needs fixing.</p>
+      <p>The goal isn't to change your personality. It's to change the way you relate to yourself.</p>
+      <details class="more">
+        <summary>Is this space for me?</summary>
+        <p>This space may resonate with you if:</p>
+        <ul class="check" id="whoList"></ul>
+        <p>You don't need to identify with every statement, or to have a difficult childhood to deserve self-understanding.</p>
+      </details>
+      <details class="more">
+        <summary>What may lie beneath sensitivity</summary>
+        <ul class="check" id="patterns"></ul>
+        <p>These patterns are not character flaws. They are experiences worth understanding.</p>
+      </details>
+      <p class="welcome" style="margin-top:18px">You are welcome here.</p>
     </div>
   </div>
 </section>
@@ -266,45 +279,66 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
   <div class="wrap about">
     <div>
       <h2>Meet Elham Abdelsalam</h2>
+      <p>If you're the one who holds everyone together, I understand how tiring it is to have nowhere to put your own feelings.</p>
+      <p class="big">I believe that meaningful personal growth begins with the relationship we have with ourselves. Reparenting before parenting.</p>
       <p class="creds">Certified Encouragement Consultant · Positive Discipline Parent Educator · Mental Health Coach</p>
-      <p class="big">I believe that reparenting comes before parenting.</p>
-      <p>For a long time, we've been taught how to become better daughters, wives, mothers, professionals, and friends. But how often have we been taught how to become kinder to ourselves? How to recognize our unmet emotional needs? How to respond to our inner critic without believing everything it says? How to comfort ourselves when life feels overwhelming?</p>
-      <p>My work is rooted in a simple belief: understanding yourself is an essential step towards changing your relationship with yourself.</p>
-      <p>With a background in mental health education, stress counseling, NLP, encouragement consulting, and Positive Discipline, I bring together psychological education, reflective exercises, and practical tools to support women in understanding their emotional experiences.</p>
-      <p>My approach is influenced by Alfred Adler's Individual Psychology, particularly its emphasis on belonging, encouragement, early experiences, private logic, and the beliefs we develop about ourselves and the world. I am particularly interested in the relationship between childhood experiences, emotional needs, sensitivity, and the coping patterns we carry into adulthood.</p>
-      <p>I don't believe in offering women another list of things they should be doing better. I believe in creating a space where they can slow down, become curious about themselves, recognize their strengths, and discover new ways of responding to life's challenges.</p>
-      <h3 style="margin-top:28px">My work is guided by three principles</h3>
+      <p>I help women move from self-blame to self-compassion, self-trust, and a deeper sense of belonging. My work is rooted in Adlerian Psychology and the belief that people grow when they feel encouraged, understood, connected, and capable. Through psychoeducation, coaching, reflective exercises and experiential learning, you learn kinder ways to respond to life, and heal the way you were raised, so you can raise your children differently.</p>
+      <h3 style="margin-top:24px">What I focus on</h3>
+      <ul class="check">
+        <li>Self-compassion and emotional well-being for highly sensitive people</li>
+        <li>Reparenting: how childhood experiences shape adult patterns</li>
+        <li>Positive Discipline and respectful parent-child relationships</li>
+        <li>Stress management with NLP Emotional Mastery techniques</li>
+      </ul>
       <div class="prin">
         <div><b>Understanding before changing.</b><span>You cannot meaningfully change a pattern you haven't learned to recognize.</span></div>
         <div><b>Compassion before criticism.</b><span>Self-blame rarely creates the emotional safety needed for growth.</span></div>
         <div><b>Reparenting before parenting.</b><span>The way we relate to ourselves influences the way we relate to the people we love.</span></div>
       </div>
-      <p>My mission is to help women move from self-blame to self-compassion, from emotional disconnection to self-understanding, and from feeling that they must become someone else to finally feeling at home within themselves.</p>
+      <details class="more">
+        <summary>Read more about my approach</summary>
+        <p>For a long time, we've been taught how to become better daughters, wives, mothers, professionals, and friends. But how often have we been taught how to become kinder to ourselves? How to respond to our inner critic without believing everything it says? How to comfort ourselves when life feels overwhelming?</p>
+        <p>I don't believe that personal growth should become another exhausting project on your to-do list. We explore the reasons behind your patterns rather than simply trying to suppress their symptoms. We pay attention to your emotional needs rather than judging you for having them. And we work towards realistic changes that respect your individuality and circumstances.</p>
+        <div class="pgrid" id="pgrid"></div>
+        <p style="margin-top:20px">I keep learning in psychology, emotional well-being and neuroscience, so I can make these ideas practical and easy to use.</p>
+      </details>
       <p class="welcome">Together, Positively Sensitive.</p>
     </div>
+  </div>
+</section>
+
+<section class="band" id="steps">
+  <div class="wrap">
+    <h2>Three gentle steps to begin</h2>
+    <ol class="steps">
+      <li><b>Send a note.</b><span>Tell me a little about what brings you here. A few words are enough.</span></li>
+      <li><b>Choose your starting point.</b><span>One session, the six-session journey, or the book. If you're unsure, we'll decide together.</span></li>
+      <li><b>Begin at your pace.</b><span>In Arabic, English, or both. Online or in person.</span></li>
+    </ol>
+    <p style="color:var(--soft)">What you share stays between us, and there's no pressure to commit to more than feels right.</p>
+    <a class="btn" href="#contact" data-pick="single">Book a single session</a>
   </div>
 </section>
 
 <section class="band offers peony" id="work">
   <div class="wrap">
     <h2>How I can support you</h2>
-    <p class="lede">Your journey, your pace, your choice.</p>
-    <p>Personal growth doesn't have to begin with a major commitment. Sometimes, one meaningful conversation can help you see a familiar situation from an entirely different perspective. Other times, you need a more structured journey to explore long-standing beliefs, understand recurring patterns, and practice new ways of responding. And sometimes, the best place to begin is simply opening a book and finding words for something you've felt but never quite understood.</p>
-    <p>Choose the starting point that feels right for you.</p>
+    <p class="lede">Your journey, your pace, your choice. Not sure which? Most women begin with a single session.</p>
 
     <div class="ogrid">
       <article class="offer" id="single">
         <div class="k">Offer one</div>
         <h3>The Single Session</h3>
         <div class="sub">One conversation. A little more clarity. A space to hear yourself.</div>
-        <p>Sometimes, you don't need another person telling you what to do. You need someone to help you slow down, organize your thoughts, understand what you're experiencing, and look at your situation from a different perspective.</p>
-        <p>A single session offers a dedicated, confidential space to explore something that matters to you. It might be:</p>
-        <ul id="singleTopics"></ul>
-        <h4>What happens during your session?</h4>
-        <p>We begin with what feels most important to you. Together, we explore your current concerns, identify possible underlying beliefs and emotional patterns, and consider alternative ways of understanding your experience. Depending on your needs, the session may include:</p>
-        <ul id="singleIncl"></ul>
-        <p>You don't need to prepare a perfect explanation of what's happening. You can come with a complicated story, scattered thoughts, unanswered questions, or simply the feeling that something doesn't feel right.</p>
-        <h4>Session details</h4>
+        <p>Sometimes, you don't need another person telling you what to do. You need someone to help you slow down, organize your thoughts, and look at your situation from a different perspective.</p>
+        <details class="more">
+          <summary>What we might talk about</summary>
+          <ul id="singleTopics"></ul>
+          <h4>What happens during your session?</h4>
+          <p>We begin with what feels most important to you. Together, we explore your current concerns, identify possible underlying beliefs and emotional patterns, and consider alternative ways of understanding your experience. Depending on your needs, the session may include:</p>
+          <ul id="singleIncl"></ul>
+          <p>You don't need to prepare a perfect explanation of what's happening. You can come with a complicated story, scattered thoughts, or simply the feeling that something doesn't feel right.</p>
+        </details>
         <ul class="facts">
           <li>Duration: <span class="todo">Add session length</span></li>
           <li>Format: Online via Google Meet or Zoom</li>
@@ -320,19 +354,17 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
         <div class="k">Offer two · the six-session journey</div>
         <h3>Reclaim Yourself</h3>
         <div class="sub">A guided journey from self-blame to self-compassion.</div>
-        <p>Understanding a pattern is one thing. Learning how to respond differently is another.</p>
-        <p>If you repeatedly find yourself in similar emotional situations, struggle with the same self-defeating beliefs, or feel that you've lost touch with the person you once were, a structured journey may be more helpful than an occasional conversation. It is designed for women who are ready to move beyond simply discussing their difficulties and begin developing a deeper understanding of the beliefs, emotional needs, and coping patterns that influence their everyday lives.</p>
-        <h4>What makes this journey different?</h4>
-        <p>Rather than treating every difficulty as an isolated problem, we look at the bigger picture: the relationship between your early experiences, the conclusions you developed about yourself, and the ways you learned to navigate relationships and life. The journey is inspired by the principles of Individual Psychology, encouragement, and inner-child-informed self-reflection.</p>
-        <h4>What will we explore?</h4>
-        <ol class="route" id="route"></ol>
-        <p class="note">The sessions are flexible and responsive to your individual needs. This outline represents a general framework, not a rigid treatment protocol or a guarantee that every topic will be covered.</p>
-        <h4>What can you take away from this journey?</h4>
-        <ul id="takeaways"></ul>
-        <h4>Who is this package for?</h4>
-        <p style="margin-bottom:6px">Women who:</p>
-        <ul id="forWho"></ul>
-        <h4>Package details</h4>
+        <p>Understanding a pattern is one thing. Learning how to respond differently is another. Together we look at the bigger picture: your early experiences, the conclusions you drew about yourself, and the ways you learned to navigate relationships and life.</p>
+        <details class="more">
+          <summary>The six sessions, and what you take away</summary>
+          <ol class="route" id="route"></ol>
+          <p class="note">The sessions are flexible and responsive to your individual needs. This outline represents a general framework, not a rigid treatment protocol or a guarantee that every topic will be covered.</p>
+          <h4>What can you take away from this journey?</h4>
+          <ul id="takeaways"></ul>
+          <h4>Who is this package for?</h4>
+          <p style="margin-bottom:6px">Women who:</p>
+          <ul id="forWho"></ul>
+        </details>
         <ul class="facts">
           <li>Six individual sessions</li>
           <li>Duration: <span class="todo">Add session length</span></li>
@@ -341,7 +373,7 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
           <li>Booking: <span class="todo">Add booking process</span></li>
         </ul>
         <a class="btn" href="#contact" data-pick="journey">Begin your Reclaim Yourself journey</a>
-        <p class="after">You don't have to become a different woman. You can begin by coming back to the woman you've always been beneath the expectations, fears, and self-doubt.</p>
+        <p class="after">Not sure it's the right fit yet? Start with a single session first.</p>
       </article>
     </div>
   </div>
@@ -354,23 +386,20 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
       <h2><span class="ar" lang="ar" dir="rtl">أقول لطفلتي</span></h2>
       <p class="ar" lang="ar" dir="rtl" style="color:var(--soft)">عن الطفلة الداخلية... و إليها</p>
       <p class="big">A book about the little girl who still lives within us, and the grown woman who is finally learning how to hold her.</p>
-      <p>There are things we learn to hide as we grow older. The tears we were told were unnecessary. The questions nobody had time to answer. The feelings we learned to swallow. The needs we felt guilty for expressing. And the little girl who eventually learned that being good, quiet, successful, or agreeable might be the safest way to be loved.</p>
-      <p>But growing up doesn't necessarily mean that those little parts of us disappear. Sometimes, they simply wait for a different kind of conversation.</p>
-      <p><span class="ar" lang="ar" dir="rtl">أقول لطفلتي</span> is an intimate collection of letters from a grown woman to her inner child. Written in a tender, literary voice, the book invites readers to revisit childhood experiences, recognize emotional needs, and reconsider some of the conclusions they may have carried into adulthood. It brings together psychological understanding and literary expression, creating a reading experience that is both reflective and personal.</p>
-      <h3>What's inside the book?</h3>
-      <div class="dims">
-        <div><h3>The psychological dimension</h3><p>An accessible exploration of the inner child, emotional needs, childhood experiences, early beliefs, and the psychological patterns that can influence adult life. It introduces ideas inspired by Adlerian psychology and schema-informed approaches, helping readers understand how early experiences may shape the way they see themselves and navigate relationships, along with reflective practices and exercises that encourage self-awareness and compassionate exploration.</p></div>
-        <div><h3>The literary dimension</h3><p>A collection of heartfelt letters written by a grown woman to the little girl within her. Each letter explores a different emotional experience, inviting the reader to pause, recognize something familiar, and perhaps offer herself a different response. The letters are accompanied by reflective journaling questions in Egyptian Arabic, encouraging readers to connect the themes to their own experiences.</p></div>
-      </div>
-      <h3>This book may speak to you if:</h3>
-      <ul class="check" id="bookFor"></ul>
-      <h3 style="margin-top:26px">Why a signed copy?</h3>
-      <p>Because I wanted this book to be more than another title on your bookshelf. I wanted it to become a companion you could return to whenever you need a moment of reflection, a little encouragement, or a reminder that the relationship you have with yourself is worth nurturing. Every signed copy carries a personal dedication from the author.</p>
+      <p>An intimate collection of letters from a grown woman to her inner child, with gentle psychology and journaling questions in Egyptian Arabic. Every signed copy carries a personal dedication from the author.</p>
+      <details class="more">
+        <summary>Inside the book</summary>
+        <p>There are things we learn to hide as we grow older. The tears we were told were unnecessary. The feelings we learned to swallow. And the little girl who eventually learned that being good, quiet, successful, or agreeable might be the safest way to be loved. Sometimes, those little parts of us simply wait for a different kind of conversation.</p>
+        <div class="dims">
+          <div><h3>The psychological dimension</h3><p>An accessible exploration of the inner child, emotional needs, childhood experiences, early beliefs, and the patterns that can influence adult life, inspired by Adlerian psychology and schema-informed approaches, with reflective practices and exercises.</p></div>
+          <div><h3>The literary dimension</h3><p>Heartfelt letters written by a grown woman to the little girl within her. Each letter explores a different emotional experience, followed by reflective journaling questions in Egyptian Arabic.</p></div>
+        </div>
+        <h3>This book may speak to you if:</h3>
+        <ul class="check" id="bookFor"></ul>
+      </details>
       <div class="order">
         <h3>Order your signed copy</h3>
         <ul>
-          <li>Title: <span class="ar" lang="ar" dir="rtl">أقول لطفلتي</span></li>
-          <li>Author: <span class="ar" lang="ar" dir="rtl">إلهام عبدالسلام</span></li>
           <li>Language: Arabic</li>
           <li>Format: <span class="todo">Add format and specifications</span></li>
           <li>Price: <span class="todo">Add price</span></li>
@@ -380,38 +409,6 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
         <a class="btn" href="#contact" data-pick="book">Order your signed copy</a>
       </div>
       <p class="big">Perhaps it's time to say to the little girl within you the words she once needed to hear.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band peony" id="approach">
-  <div class="wrap">
-    <h2>My approach: a different way of looking at personal growth</h2>
-    <div class="two" style="margin-top:10px">
-      <div>
-        <p>I don't believe that personal growth should become another exhausting project on your to-do list. You don't need to criticize yourself into becoming a better person. You don't need to compete with anyone else's healing journey. And you certainly don't need to turn every emotional experience into another reason to blame yourself.</p>
-      </div>
-      <div>
-        <p>My approach is built around encouragement and psychological understanding. We explore the reasons behind your patterns rather than simply trying to suppress their symptoms. We pay attention to your emotional needs rather than judging you for having them. We recognize your strengths rather than focusing exclusively on what you believe is wrong with you. And we work towards realistic changes that respect your individuality and circumstances.</p>
-      </div>
-    </div>
-    <h3 style="margin-top:20px">The principles behind my work</h3>
-    <div class="pgrid" id="pgrid"></div>
-  </div>
-</section>
-
-<section class="band" id="who">
-  <div class="wrap">
-    <h2>Who this space is for</h2>
-    <p class="lede">This space may resonate with you if:</p>
-    <ul class="who" id="whoList"></ul>
-    <div class="two">
-      <div>
-        <p>You don't need to identify with every statement.</p>
-        <p>You don't need to have a difficult childhood to deserve self-understanding.</p>
-        <p>And you don't need to reach a breaking point before deciding that your emotional well-being matters.</p>
-      </div>
-      <div><p class="welcome">You are welcome here.</p></div>
     </div>
   </div>
 </section>
@@ -428,15 +425,19 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
     <h2>You are allowed to be a work in progress.</h2>
     <div class="two">
       <div>
-        <p>Perhaps you've spent years trying to become easier to love, easier to understand, easier to live with.</p>
-        <p>Perhaps you've learned to measure your worth by how much you accomplish, how little you inconvenience others, or how well you manage your emotions.</p>
-        <p>Perhaps you are simply tired of being so hard on yourself.</p>
-        <p>I want you to consider another possibility. What if the next chapter of your life isn't about becoming more acceptable to everyone else? What if it's about becoming more accepting of yourself?</p>
+        <p>Perhaps you've spent years trying to become easier to love, easier to understand, easier to live with. Perhaps you are simply tired of being so hard on yourself.</p>
+        <p>Those old rules rarely fade on their own. Left alone, they tend to keep the last word, and another year passes caring for everyone's feelings except your own.</p>
+        <p>What if the next chapter isn't about becoming more acceptable to everyone else, but more accepting of yourself?</p>
       </div>
       <div>
-        <p>You can begin with one conversation. You can commit to a deeper journey. Or you can start with a book and a quiet moment with yourself.</p>
-        <p>There is no race, no perfect starting point, and no requirement to have everything figured out.</p>
-        <p>Let's make room for the woman you are, the little girl you once were, and the person you are still becoming.</p>
+        <h3 style="color:#F2F5FF">What this work makes room for</h3>
+        <ul class="check light">
+          <li>Hearing your inner critic, without automatically believing it.</li>
+          <li>Saying no, without spending the week apologising for it.</li>
+          <li>Comforting yourself on a hard day, the way you'd comfort a friend.</li>
+          <li>Responding to the people you love from understanding, not exhaustion.</li>
+        </ul>
+        <p>Not a different woman. You, at home within yourself.</p>
         <p style="font-family:'Meow Script',cursive;font-size:42px;line-height:1.2;color:#F2F5FF">Together, Positively Sensitive.</p>
       </div>
     </div>
@@ -489,7 +490,7 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
         <b>Together, Positively Sensitive</b>
         <p style="margin-top:6px">Elham Abdelsalam</p>
         <p>Encouragement. Self-understanding. Reparenting. Self-compassion.</p>
-        <p>A space dedicated to helping highly sensitive women reconnect with themselves and embrace their authentic identities.</p>
+        <p>Helping highly sensitive women stop blaming themselves and feel at home within themselves.</p>
       </div>
       <div>
         <ul>
@@ -532,8 +533,8 @@ document.getElementById('route').innerHTML=sessions.map((s,i)=>`<li data-n="${i+
 const prins=[["Belonging","Our need to feel accepted, valued, and connected is fundamental. We explore how this need influences your relationships and your relationship with yourself."],["Understanding your private logic","We all develop personal conclusions about ourselves, others, and the world. Some of these conclusions may have helped us navigate childhood but no longer serve our adult lives."],["Emotional needs","Understanding what you needed, what you received, and what you may still be longing for can help you make sense of recurring emotional experiences."],["Encouragement","Encouragement is not empty praise. It is the practice of recognizing courage, effort, capability, and possibilities even when life feels difficult."],["Self-compassion","Learning to respond to yourself with understanding rather than punishment creates room for healthier choices and personal growth."],["Authenticity","The ultimate goal is not to become the perfect daughter, mother, partner, or professional. It is to develop a life that reflects your values, needs, and authentic self."]];
 document.getElementById('pgrid').innerHTML=prins.map((p,i)=>`<div><i>${i+1}</i><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('');
 
-const faqs=[["Do I need to be highly sensitive to book a session?","No. Although my work primarily serves highly sensitive women, you don't need a formal identification or assessment to benefit from exploring emotional patterns, self-compassion, and childhood experiences."],["Is this psychotherapy?","No. My services are educational and coaching-based. They are not psychotherapy, psychiatric treatment, or a substitute for clinical mental health care. If you are experiencing significant psychological distress or need clinical assessment or treatment, an appropriately licensed mental health professional is the right person to contact."],["Do I need to prepare anything before my first session?","No formal preparation is required. It may help to reflect on what has been troubling you or what you would like to understand better, but you are welcome to arrive with no clear agenda."],["What is the difference between a single session and the six-session package?","A single session offers focused space to explore a current concern. The six-session package provides greater continuity and a structured opportunity to explore recurring patterns and practice new approaches over time."],["Can I book online?","Yes. Online sessions are available through Google Meet or Zoom. You will receive the meeting details after your booking is confirmed."],["Can I book an in-person session?","In-person sessions are available subject to scheduling and availability. Location details will be shared here soon."],["Are our conversations confidential?","Privacy and confidentiality are important principles in my work. Information shared during sessions is treated with care and is not shared without your consent, except where disclosure is legally required or necessary to address an immediate safety concern."],["Can I buy the book if I don't book a session?","Absolutely. The book is a standalone reading experience. You can order a signed copy without purchasing any coaching service."]];
-document.getElementById('faqList').innerHTML=faqs.map((q,i)=>`<details${i<2?' open':''}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
+const faqs=[["I'm not sure where to start. What do you suggest?","Most women begin with a single session. It gives you space to explore what's happening and to decide, without pressure, whether a deeper journey would help. If you're not ready for a session, the book is a gentle place to begin."],["Do I need to be highly sensitive to book a session?","No. Although my work primarily serves highly sensitive women, you don't need a formal identification or assessment to benefit from exploring emotional patterns, self-compassion, and childhood experiences."],["Is this psychotherapy?","No. My services are educational and coaching-based. They are not psychotherapy, psychiatric treatment, or a substitute for clinical mental health care. If you are experiencing significant psychological distress or need clinical assessment or treatment, an appropriately licensed mental health professional is the right person to contact."],["Do I need to prepare anything before my first session?","No formal preparation is required. It may help to reflect on what has been troubling you or what you would like to understand better, but you are welcome to arrive with no clear agenda."],["What is the difference between a single session and the six-session package?","A single session offers focused space to explore a current concern. The six-session package provides greater continuity and a structured opportunity to explore recurring patterns and practice new approaches over time."],["Can I book online?","Yes. Online sessions are available through Google Meet or Zoom. You will receive the meeting details after your booking is confirmed."],["Can I book an in-person session?","In-person sessions are available subject to scheduling and availability. Location details will be shared here soon."],["Are our conversations confidential?","Privacy and confidentiality are important principles in my work. Information shared during sessions is treated with care and is not shared without your consent, except where disclosure is legally required or necessary to address an immediate safety concern."],["Can I buy the book if I don't book a session?","Absolutely. The book is a standalone reading experience. You can order a signed copy without purchasing any coaching service."]];
+document.getElementById('faqList').innerHTML=faqs.map((q,i)=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
 
 document.getElementById('yr').textContent=new Date().getFullYear();
 

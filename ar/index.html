@@ -272,6 +272,15 @@ footer{background:linear-gradient(rgba(242,245,255,.45),rgba(242,245,255,.45)),#
 .soc.bottom a:hover{background:rgba(213,212,255,.7)}
 .fsmall{color:#4a4975}
 
+/* Meet Elham layout + single offer (Dec 10, both languages) */
+.meet .about>div.meet-full{max-width:none}
+@media(min-width:761px){.meet-top{min-height:calc(var(--cw)*.496 + 64px - clamp(48px,7vw,104px))}}
+.meet-full p{max-width:none}
+.check.focus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 40px}
+.meet .prin{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ogrid{grid-template-columns:minmax(0,1fr);max-width:760px}
+@media(max-width:760px){.check.focus,.meet .prin{grid-template-columns:minmax(0,1fr)}}
+
 /* language switch AR/EN (Dec 10) */
 .lang{display:inline-flex;align-items:center;gap:2px;flex:none;border:1.5px solid var(--dream);border-radius:999px;padding:3px;direction:ltr;font:600 14px/1 Jost,"Century Gothic",sans-serif;letter-spacing:.04em}
 .lang a{display:grid;place-items:center;min-width:40px;min-height:34px;padding:0 10px;border-radius:999px;text-decoration:none;color:var(--soft)}
@@ -296,16 +305,8 @@ details.more>summary{padding:8px 0 8px 30px}
 .meet .about>div{margin-right:auto;margin-left:0}
 .fmail span{font-family:Jost,sans-serif}
 .offer .after{font-style:normal}
-/* Meet Elham (AR, Dec 10): intro beside the photo, the rest full width below it */
-.meet .about>div.meet-top,.meet .about>div.meet-full{margin:0}
-.meet .about>div.meet-top{max-width:min(640px,54%);margin-right:auto}
-.meet .about>div.meet-full{max-width:none}
-@media(min-width:761px){.meet-top{min-height:calc(var(--cw)*.496 + 64px - clamp(48px,7vw,104px))}}
-.meet-full p{max-width:none}
-.check.focus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 40px}
-.prin{grid-template-columns:repeat(3,minmax(0,1fr))}
-.ogrid{grid-template-columns:minmax(0,1fr);max-width:760px}
-@media(max-width:760px){.meet .about>div.meet-top{max-width:none}.check.focus,.prin{grid-template-columns:minmax(0,1fr)}}
+.meet .about>div.meet-top{margin-right:auto;margin-left:0}
+@media(max-width:760px){.meet .about>div.meet-top{max-width:none}}
 </style>
 </head>
 <body>

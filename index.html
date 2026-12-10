@@ -272,6 +272,15 @@ footer{background:linear-gradient(rgba(242,245,255,.45),rgba(242,245,255,.45)),#
 .soc.bottom a:hover{background:rgba(213,212,255,.7)}
 .fsmall{color:#4a4975}
 
+/* Meet Elham layout + single offer (Dec 10, both languages) */
+.meet .about>div.meet-full{max-width:none}
+@media(min-width:761px){.meet-top{min-height:calc(var(--cw)*.496 + 64px - clamp(48px,7vw,104px))}}
+.meet-full p{max-width:none}
+.check.focus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 40px}
+.meet .prin{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ogrid{grid-template-columns:minmax(0,1fr);max-width:760px}
+@media(max-width:760px){.check.focus,.meet .prin{grid-template-columns:minmax(0,1fr)}}
+
 /* language switch AR/EN (Dec 10) */
 .lang{display:inline-flex;align-items:center;gap:2px;flex:none;border:1.5px solid var(--dream);border-radius:999px;padding:3px;direction:ltr;font:600 14px/1 Jost,"Century Gothic",sans-serif;letter-spacing:.04em}
 .lang a{display:grid;place-items:center;min-width:40px;min-height:34px;padding:0 10px;border-radius:999px;text-decoration:none;color:var(--soft)}
@@ -306,7 +315,7 @@ footer{background:linear-gradient(rgba(242,245,255,.45),rgba(242,245,255,.45)),#
     <ol class="opts">
       <li><a class="btn" href="https://wa.me/201148488498?text=Hello%20Elham%2C%20I%27d%20like%20to%20book%20a%20single%20session." target="_blank" rel="noopener" data-pick="single">Book a 1:1 session</a></li>
       <li><a class="btn ghost" href="https://wa.me/201148488498?text=Hello%20Elham%2C%20I%27d%20like%20to%20order%20a%20signed%20copy%20of%20%D8%A3%D9%82%D9%88%D9%84%20%D9%84%D8%B7%D9%81%D9%84%D8%AA%D9%8A." target="_blank" rel="noopener" data-pick="book">Order your signed copy of my book</a></li>
-      <li><a class="btn ghost" href="https://wa.me/201148488498?text=Hello%20Elham%2C%20I%27d%20like%20to%20begin%20the%20Reclaim%20Yourself%20six-session%20journey." target="_blank" rel="noopener" data-pick="journey">Become a Reclaimer</a></li>
+      <li><a class="btn ghost" href="https://wa.me/201148488498?text=Hello%20Elham%2C%20I%27d%20like%20to%20join%20the%20Reclaimers%20community." target="_blank" rel="noopener" data-pick="journey">Join the Reclaimers community</a></li>
     </ol>
   </div>
   <div class="pic" role="img" aria-label="Soft watercolour peonies in pale pink and lavender"></div>
@@ -315,22 +324,23 @@ footer{background:linear-gradient(rgba(242,245,255,.45),rgba(242,245,255,.45)),#
 <section class="band meet" id="about" aria-label="Meet Elham">
   <img class="meet-wm" src="wordmark.png" width="508" height="156" alt="Together, Positively Sensitive">
   <div class="wrap about">
-    <div>
+    <div class="meet-top">
       <h2>Meet Elham Abdelsalam</h2>
-      <p>If you're the one who holds everyone together, I understand how tiring it is to have nowhere to put your own feelings.</p>
       <p class="big">I believe that meaningful personal growth begins with the relationship we have with ourselves. Reparenting before parenting.</p>
-      <p class="creds">Certified Encouragement Consultant · Positive Discipline Parent Educator · Mental Health Coach</p>
+      <p class="creds">Certified psychological and parenting support provider, accredited by Worldwide EC and the Positive Discipline Association (PDA)</p>
+    </div>
+    <div class="meet-full">
       <p>I help women move from self-blame to self-compassion, self-trust, and a deeper sense of belonging. My work is rooted in Adlerian Psychology and the belief that people grow when they feel encouraged, understood, connected, and capable. Through psychoeducation, coaching, reflective exercises and experiential learning, you learn kinder ways to respond to life, and heal the way you were raised, so you can raise your children differently.</p>
       <h3 style="margin-top:24px">What I focus on</h3>
-      <ul class="check">
+      <ul class="check focus">
         <li>Self-compassion and emotional well-being for highly sensitive people</li>
         <li>Reparenting: how childhood experiences shape adult patterns</li>
         <li>Positive Discipline and respectful parent-child relationships</li>
         <li>Stress management with NLP Emotional Mastery techniques</li>
       </ul>
       <div class="prin">
-        <div><b>Understanding before changing.</b><span>You cannot meaningfully change a pattern you haven't learned to recognize.</span></div>
-        <div><b>Compassion before criticism.</b><span>Self-blame rarely creates the emotional safety needed for growth.</span></div>
+        <div><b>Understanding and acceptance before change.</b><span>You cannot meaningfully change a pattern you haven't learned to recognize.</span></div>
+        <div><b>Compassion instead of self-punishment.</b><span>Self-blame rarely creates the emotional safety needed for growth.</span></div>
         <div><b>Reparenting before parenting.</b><span>The way we relate to ourselves influences the way we relate to the people we love.</span></div>
       </div>
       <details class="more">
@@ -347,11 +357,10 @@ footer{background:linear-gradient(rgba(242,245,255,.45),rgba(242,245,255,.45)),#
 <section class="band offers peony" id="work">
   <div class="wrap">
     <h2>How I can support you</h2>
-    <p class="lede">Your journey, your pace, your choice. Not sure which? Most women begin with a single session.</p>
+    <p class="lede">Your journey, your pace, your choice.</p>
 
     <div class="ogrid">
       <article class="offer" id="single">
-        <div class="k">Offer one</div>
         <h3>The Single Session</h3>
         <div class="sub">One conversation. A little more clarity. A space to hear yourself.</div>
         <p>Sometimes, you don't need another person telling you what to do. You need someone to help you slow down, organize your thoughts, and look at your situation from a different perspective.</p>
@@ -364,41 +373,15 @@ footer{background:linear-gradient(rgba(242,245,255,.45),rgba(242,245,255,.45)),#
           <p>You don't need to prepare a perfect explanation of what's happening. You can come with a complicated story, scattered thoughts, or simply the feeling that something doesn't feel right.</p>
         </details>
         <ul class="facts">
-          <li>Duration: <span class="todo">Add session length</span></li>
-          <li>Format: Online via Google Meet or Zoom</li>
-          <li>In person: <span class="todo">Add location and availability</span></li>
-          <li>Language: <span class="todo">Arabic, English, or both</span></li>
-          <li>Fee: <span class="todo">Add fee</span></li>
+          <li>Duration: 60 minutes</li>
+          <li>Format: Online</li>
+          <li>In person: Zahraa El Maadi, Cairo</li>
+          <li>Language: Arabic, English, or both</li>
         </ul>
         <a class="btn" href="https://wa.me/201148488498?text=Hello%20Elham%2C%20I%27d%20like%20to%20book%20a%20single%20session." target="_blank" rel="noopener" data-pick="single">Book your single session</a>
         <p class="after">You deserve a space where you don't have to explain away your feelings.</p>
       </article>
 
-      <article class="offer" id="journey">
-        <div class="k">Offer two · the six-session journey</div>
-        <h3>Reclaim Yourself</h3>
-        <div class="sub">A guided journey from self-blame to self-compassion.</div>
-        <p>Understanding a pattern is one thing. Learning how to respond differently is another. Together we look at the bigger picture: your early experiences, the conclusions you drew about yourself, and the ways you learned to navigate relationships and life.</p>
-        <details class="more">
-          <summary>The six sessions, and what you take away</summary>
-          <ol class="route" id="route"></ol>
-          <p class="note">The sessions are flexible and responsive to your individual needs. This outline represents a general framework, not a rigid treatment protocol or a guarantee that every topic will be covered.</p>
-          <h4>What can you take away from this journey?</h4>
-          <ul id="takeaways"></ul>
-          <h4>Who is this package for?</h4>
-          <p style="margin-bottom:6px">Women who:</p>
-          <ul id="forWho"></ul>
-        </details>
-        <ul class="facts">
-          <li>Six individual sessions</li>
-          <li>Duration: <span class="todo">Add session length</span></li>
-          <li>Format: Online or in person, subject to availability</li>
-          <li>Package fee: <span class="todo">Add fee</span></li>
-          <li>Booking: <span class="todo">Add booking process</span></li>
-        </ul>
-        <a class="btn" href="https://wa.me/201148488498?text=Hello%20Elham%2C%20I%27d%20like%20to%20begin%20the%20Reclaim%20Yourself%20six-session%20journey." target="_blank" rel="noopener" data-pick="journey">Begin your Reclaim Yourself journey</a>
-        <p class="after">Not sure it's the right fit yet? Start with a single session first.</p>
-      </article>
     </div>
   </div>
 </section>
@@ -452,7 +435,6 @@ footer{background:linear-gradient(rgba(242,245,255,.45),rgba(242,245,255,.45)),#
     <p class="wm-row"><img class="wm wm-light" src="wordmark.png" width="508" height="156" alt="Together, Positively Sensitive" style="width:min(260px,70%)"></p>
     <div class="row">
       <a class="btn light" href="https://wa.me/201148488498?text=Hello%20Elham%2C%20I%27d%20like%20to%20book%20a%20single%20session." target="_blank" rel="noopener" data-pick="single">Book a session</a>
-      <a class="btn light ghost" href="#journey">Explore the six-session journey</a>
       <a class="btn light ghost" href="https://wa.me/201148488498?text=Hello%20Elham%2C%20I%27d%20like%20to%20order%20a%20signed%20copy%20of%20%D8%A3%D9%82%D9%88%D9%84%20%D9%84%D8%B7%D9%81%D9%84%D8%AA%D9%8A." target="_blank" rel="noopener" data-pick="book">Order my book</a>
     </div>
   </div>
@@ -475,18 +457,14 @@ const fill=(id,a)=>{const el=document.getElementById(id);if(el)el.innerHTML=li(a
 fill('patterns',["A childhood where emotional needs were overlooked.","A tendency to seek approval to feel worthy.","Perfectionism driven by the fear of making mistakes.","People-pleasing and difficulty saying no.","An inner critic that never seems satisfied.","Emotional exhaustion from constantly monitoring other people's reactions.","Difficulty recognizing your own needs.","Feeling responsible for everybody else's happiness.","A persistent sense of not being enough.","Losing your identity while trying to fulfill the expectations of others."]);
 fill('singleTopics',["Feeling emotionally overwhelmed and not knowing why.","Struggling with guilt after setting boundaries.","Dealing with perfectionism and unrealistic expectations.","Feeling unappreciated or misunderstood in relationships.","Experiencing self-doubt or harsh self-criticism.","Struggling with people-pleasing tendencies.","Feeling disconnected from your identity after becoming a mother.","Trying to understand recurring emotional reactions.","Wanting to explore a childhood experience and its possible influence on your present life."]);
 fill('singleIncl',["Guided self-reflection.","Encouragement-based conversations.","Exploring private logic and early conclusions.","Identifying emotional needs.","Recognizing unhelpful coping patterns.","Practical exercises and reflection prompts.","Identifying one or two realistic next steps."]);
-fill('takeaways',["Greater awareness of your emotional patterns.","A better understanding of your personal beliefs and private logic.","More clarity about your emotional needs.","Greater awareness of your self-critical inner dialogue.","Practical tools for self-reflection and encouragement.","A more compassionate relationship with yourself.","A clearer sense of your personal values and boundaries.","A collection of insights and exercises to revisit after the journey."]);
-fill('forWho',["Feel stuck in cycles of self-blame and overthinking.","Struggle with perfectionism or the need to please others.","Have difficulty recognizing and expressing their needs.","Want to understand how childhood experiences influence adult relationships.","Feel disconnected from their authentic selves.","Want to develop a healthier relationship with their emotions.","Are ready to invest time and attention in their personal growth."]);
 fill('bookFor',["You often feel that your emotions are too much for other people.","You struggle with the feeling that you are never good enough.","You carry childhood memories that still affect the way you see yourself.","You want to understand your inner critic.","You find it difficult to comfort yourself when you are upset.","You want to explore self-compassion beyond motivational quotes.","You enjoy reflective, emotionally intimate Arabic literature.","You are curious about the connection between childhood experiences and adult emotional patterns."]);
 fill('whoList',["You've always felt different, even when you couldn't explain why.","You are deeply affected by criticism or interpersonal tension.","You frequently overthink conversations and interactions.","You find yourself apologizing for having needs.","You struggle to say no without feeling guilty.","You have difficulty separating your worth from your achievements.","You feel responsible for maintaining peace around you.","You have a hard time receiving care because you're used to being the caregiver.","You want to understand your childhood without spending the rest of your life blaming your parents.","You are a mother who wants to build a more compassionate relationship with herself while raising her children.","You want to stop repeating patterns that no longer reflect the person you wish to become."]);
 
-const sessions=[["Getting to Know Yourself","Understanding your current emotional landscape, identifying your concerns, and establishing the personal goals you want to work towards."],["Understanding Your Inner World","Exploring your emotional needs, early experiences, and the beliefs that may influence how you see yourself and others."],["Meeting Your Inner Critic","Recognizing self-blame, perfectionism, people-pleasing, and other coping patterns. Understanding what they may be trying to protect you from."],["Reconnecting with Your Inner Child","Exploring the younger parts of yourself that may still carry unmet needs, old conclusions, and painful emotional experiences."],["Practicing Self-Compassion and Encouragement","Developing a kinder internal dialogue, recognizing personal strengths, and exploring more helpful ways to respond to emotional challenges."],["Reclaiming Your Authentic Self","Bringing together what you've learned, identifying meaningful changes, and creating a practical plan for continuing your journey."]];
-document.getElementById('route').innerHTML=sessions.map((s,i)=>`<li data-n="${i+1}"><b>Session ${i+1}: ${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('');
 
 const prins=[["Belonging","Our need to feel accepted, valued, and connected is fundamental. We explore how this need influences your relationships and your relationship with yourself."],["Understanding your private logic","We all develop personal conclusions about ourselves, others, and the world. Some of these conclusions may have helped us navigate childhood but no longer serve our adult lives."],["Emotional needs","Understanding what you needed, what you received, and what you may still be longing for can help you make sense of recurring emotional experiences."],["Encouragement","Encouragement is not empty praise. It is the practice of recognizing courage, effort, capability, and possibilities even when life feels difficult."],["Self-compassion","Learning to respond to yourself with understanding rather than punishment creates room for healthier choices and personal growth."],["Authenticity","The ultimate goal is not to become the perfect daughter, mother, partner, or professional. It is to develop a life that reflects your values, needs, and authentic self."]];
 document.getElementById('pgrid').innerHTML=prins.map((p,i)=>`<div><i>${i+1}</i><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('');
 
-const faqs=[["I'm not sure where to start. What do you suggest?","Most women begin with a single session. It gives you space to explore what's happening and to decide, without pressure, whether a deeper journey would help. If you're not ready for a session, the book is a gentle place to begin."],["Do I need to be highly sensitive to book a session?","No. Although my work primarily serves highly sensitive women, you don't need a formal identification or assessment to benefit from exploring emotional patterns, self-compassion, and childhood experiences."],["Is this psychotherapy?","No. My services are educational and coaching-based. They are not psychotherapy, psychiatric treatment, or a substitute for clinical mental health care. If you are experiencing significant psychological distress or need clinical assessment or treatment, an appropriately licensed mental health professional is the right person to contact."],["Do I need to prepare anything before my first session?","No formal preparation is required. It may help to reflect on what has been troubling you or what you would like to understand better, but you are welcome to arrive with no clear agenda."],["What is the difference between a single session and the six-session package?","A single session offers focused space to explore a current concern. The six-session package provides greater continuity and a structured opportunity to explore recurring patterns and practice new approaches over time."],["Can I book online?","Yes. Online sessions are available through Google Meet or Zoom. You will receive the meeting details after your booking is confirmed."],["Can I book an in-person session?","In-person sessions are available subject to scheduling and availability. Location details will be shared here soon."],["Are our conversations confidential?","Privacy and confidentiality are important principles in my work. Information shared during sessions is treated with care and is not shared without your consent, except where disclosure is legally required or necessary to address an immediate safety concern."],["Can I buy the book if I don't book a session?","Absolutely. The book is a standalone reading experience. You can order a signed copy without purchasing any coaching service."]];
+const faqs=[["I'm not sure where to start. What do you suggest?","Most women begin with a single session. It gives you a calm space to explore what is happening, without pressure. If you are not ready for a session yet, the book is a gentle place to begin."],["Do I need to be highly sensitive to book a session?","No. Although my work primarily serves highly sensitive women, you don't need a formal identification or assessment to benefit from exploring emotional patterns, self-compassion, and childhood experiences."],["Is this psychotherapy?","No. My services are educational and coaching-based. They are not psychotherapy, psychiatric treatment, or a substitute for clinical mental health care. If you are experiencing significant psychological distress or need clinical assessment or treatment, an appropriately licensed mental health professional is the right person to contact."],["Do I need to prepare anything before my first session?","No formal preparation is required. It may help to reflect on what has been troubling you or what you would like to understand better, but you are welcome to arrive with no clear agenda."],["Can I book online?","Yes. Online sessions are available through Google Meet or Zoom. You will receive the meeting details after your booking is confirmed."],["Can I book an in-person session?","Yes, in Zahraa El Maadi, Cairo, subject to availability."],["Are our conversations confidential?","Privacy and confidentiality are important principles in my work. Information shared during sessions is treated with care and is not shared without your consent, except where disclosure is legally required or necessary to address an immediate safety concern."],["Can I buy the book if I don't book a session?","Absolutely. The book is a standalone reading experience. You can order a signed copy without purchasing any coaching service."]];
 document.getElementById('faqList').innerHTML=faqs.map((q,i)=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
 
 document.getElementById('yr').textContent=new Date().getFullYear();

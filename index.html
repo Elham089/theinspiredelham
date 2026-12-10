@@ -59,6 +59,13 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);ma
 .hero .tag{font-size:21px;color:#51508B;margin-bottom:22px}
 .hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .hero .btn.ghost{color:#51508B;background:rgba(242,245,255,.6)}
+/* hero, centred (Dec 10) */
+.hero .copy{justify-self:center;max-width:none;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero h1.wordmark img{margin-inline:auto}
+.hero .tag{font-size:clamp(17px,1.65vw,23px);max-width:none;margin-inline:auto}
+@media(min-width:900px){.hero .tag{white-space:nowrap}}
+.hero .opts{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+@media(max-width:560px){.hero .opts{flex-direction:column;align-items:stretch;width:100%;max-width:340px}.hero .opts .btn{justify-content:center;width:100%}}
 @media(min-width:761px){.hero{min-height:min(56.25vw,820px)}}
 @media(max-width:760px){.hero{background:linear-gradient(#F2F5FF,#e6e5ff)}.hero .copy{max-width:none;padding-bottom:28px}.hero .pic{display:block;aspect-ratio:16/9;background:url(hero.jpg) center/cover no-repeat}}
 /* opening questions */
@@ -251,10 +258,11 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
   <div class="copy">
     <h1 class="wordmark"><img src="wordmark.png" width="508" height="156" alt="Together, Positively Sensitive"></h1>
     <p class="tag">You don't need to become less sensitive to feel stronger. You need to understand yourself differently.</p>
-    <div class="row">
-      <a class="btn" href="https://wa.me/201148488498?text=Hello%20Elham%2C%20I%27d%20like%20to%20book%20a%20single%20session." target="_blank" rel="noopener" data-pick="single">Book a single session</a>
-      <a class="btn ghost" href="#work">Find your starting point</a>
-    </div>
+    <ol class="opts">
+      <li><a class="btn" href="https://wa.me/201148488498?text=Hello%20Elham%2C%20I%27d%20like%20to%20book%20a%20single%20session." target="_blank" rel="noopener" data-pick="single">Book a 1:1 session</a></li>
+      <li><a class="btn ghost" href="https://wa.me/201148488498?text=Hello%20Elham%2C%20I%27d%20like%20to%20order%20a%20signed%20copy%20of%20%D8%A3%D9%82%D9%88%D9%84%20%D9%84%D8%B7%D9%81%D9%84%D8%AA%D9%8A." target="_blank" rel="noopener" data-pick="book">Order your signed copy of my book</a></li>
+      <li><a class="btn ghost" href="https://wa.me/201148488498?text=Hello%20Elham%2C%20I%27d%20like%20to%20begin%20the%20Reclaim%20Yourself%20six-session%20journey." target="_blank" rel="noopener" data-pick="journey">Become a Reclaimer</a></li>
+    </ol>
   </div>
   <div class="pic" role="img" aria-label="Soft watercolour peonies in pale pink and lavender"></div>
 </header>

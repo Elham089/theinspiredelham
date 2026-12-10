@@ -224,6 +224,19 @@ details.more p{color:inherit}
 @media(max-width:900px) and (min-width:561px){.soc.top{display:none}}
 @media(max-width:560px){.soc.top{order:1;margin-inline-start:auto}.soc.top a{width:36px;height:36px}.links{order:2}}
 .flogo{width:200px;height:auto;display:block}
+/* Dec 10: compact hero, pop-up Meet Elham */
+@media(min-width:761px){.hero{min-height:0}.hero .copy{padding:clamp(40px,5vw,64px) max(5vw,16px) clamp(96px,9vw,130px)}}
+.hero h1.wordmark{margin-bottom:14px}
+.hero h1.wordmark img{width:clamp(260px,30vw,440px)}
+.hero .opts{margin-top:18px}
+@media(min-width:561px){.hero .opts{flex-wrap:nowrap}.hero .opts .btn{white-space:nowrap}}
+@media(min-width:561px) and (max-width:900px){.hero .opts{gap:8px}.hero .opts .btn{padding:10px 14px;font-size:14.5px;min-height:44px}}
+@media(max-width:760px){.hero .pic{display:none}.hero .copy{padding-bottom:84px}}
+.meet{--cw:min(1240px,calc(100vw - 2*max(5vw,16px)));width:var(--cw);margin:-72px auto 0;border-radius:32px;position:relative;z-index:2;box-shadow:0 24px 60px rgba(81,80,139,.22),0 2px 8px rgba(81,80,139,.10);background:linear-gradient(rgba(237,238,254,0) 55%,#edeefe 97%) top/100% calc(var(--cw)*.496 + 3px) no-repeat,url(meet-elham.jpg) top right/100% auto no-repeat,#edeefe;padding-inline:clamp(20px,4vw,56px);overflow:hidden}
+.meet .about{max-width:none}
+.meet-wm{position:absolute;width:min(230px,26%);height:auto;right:9%;top:calc(var(--cw)*.496 - 28px)}
+@media(max-width:760px){.meet{padding-top:calc(var(--cw)*.496 + 70px)}.meet-wm{right:auto;left:50%;transform:translateX(-50%);width:200px;top:calc(var(--cw)*.496 + 4px)}}
+.meet + .band{margin-top:-1px}
 /* simple footer bar (Dec 10) */
 footer{background:#2e2d58;color:#D5D4FF;font-size:15px}
 .fbar{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:28px max(5vw,16px) 22px;border-bottom:1px solid #45447a}
@@ -258,7 +271,7 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Elham Abdelsalam, back to top"><img src="assets/logo-purple.png" width="800" height="312" alt="Elham Abdelsalam"></a>
     <div class="links">
-      <a href="#about">About</a><a href="#work">Work with me</a><a href="#book">The book</a><a href="#faq">FAQ</a><a class="navbtn" href="https://wa.me/201148488498?text=Hello%20Elham%2C%20I%27d%20like%20to%20book%20a%20single%20session." target="_blank" rel="noopener" data-pick="single">Book a session</a>
+      <a href="#about">About</a><a href="#work">Work with me</a><a href="#book">My Book</a><a href="#faq">FAQ</a><a class="navbtn" href="https://wa.me/201148488498?text=Hello%20Elham%2C%20I%27d%20like%20to%20book%20a%20single%20session." target="_blank" rel="noopener" data-pick="single">Book a session</a>
     </div>
     <div class="soc top"><a href="https://www.instagram.com/theinspiredelham" target="_blank" rel="noopener" aria-label="Instagram: @theinspiredelham"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a><a href="https://www.facebook.com/theinspiredelham" target="_blank" rel="noopener" aria-label="Facebook: @theinspiredelham"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a><a href="https://www.youtube.com/@theinspiredelham" target="_blank" rel="noopener" aria-label="YouTube: @theinspiredelham"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a><a href="https://www.tiktok.com/@theinspiredelham" target="_blank" rel="noopener" aria-label="TikTok: @theinspiredelham"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a><a href="https://www.linkedin.com/in/theinspiredelham" target="_blank" rel="noopener" aria-label="LinkedIn: @theinspiredelham"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a><a href="https://wa.me/201148488498" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a></div>
   </div>
@@ -283,6 +296,7 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
 </header>
 
 <section class="band meet" id="about" aria-label="Meet Elham">
+  <img class="meet-wm" src="wordmark.png" width="508" height="156" alt="Together, Positively Sensitive">
   <div class="wrap about">
     <div>
       <h2>Meet Elham Abdelsalam</h2>
@@ -309,12 +323,11 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
         <div class="pgrid" id="pgrid"></div>
         <p style="margin-top:20px">I keep learning in psychology, emotional well-being and neuroscience, so I can make these ideas practical and easy to use.</p>
       </details>
-      <p class="wm-row"><img class="wm " src="wordmark.png" width="508" height="156" alt="Together, Positively Sensitive" style="width:min(300px,80%)"></p>
     </div>
   </div>
 </section>
 
-<section class="band" id="steps">
+<section class="band peony" id="steps">
   <div class="wrap">
     <h2>Three gentle steps to begin</h2>
     <ol class="steps">

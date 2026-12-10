@@ -249,19 +249,26 @@ footer{background:#2e2d58;color:#D5D4FF;font-size:15px}
 .flinks a:hover{background:#45447a}
 .fbar .soc{justify-content:center;flex-wrap:wrap}
 .fsmall{padding:14px max(5vw,16px) 18px;font-size:13.5px;color:#b9bbe8;text-align:center}
-/* old footer */
-footer{background:#2e2d58;color:#D5D4FF;font-size:15px}
-footer .fg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
-footer b{color:#F2F5FF;font-family:Futura,"Futura PT",Jost,"Century Gothic",sans-serif;font-size:20px;font-weight:600}
-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-footer a{color:#F2F5FF}
-footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
 .small{border-top:1px solid #45447a;margin-top:32px;padding-top:20px;color:#b9bbe8}
 .sample{font-size:14px;color:var(--soft);margin-top:10px}
 @media(max-width:900px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}footer .fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:760px){.open,.two,.about,.book,.contact,.ogrid{grid-template-columns:minmax(0,1fr)}.portrait{position:static;max-width:340px;max-height:none}.cover{position:static;max-width:300px}.who{columns:1}}
 @media(max-width:560px){.pat,.dims,.pgrid,.fr,footer .fg{grid-template-columns:minmax(0,1fr)}.brand img{height:44px}nav .wrap{flex-wrap:wrap;gap:4px}.links{margin-inline-start:0;width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+/* Dec 10: final note as pop-up card over a peony footer (mirrors hero + Meet Elham) */
+.final{--cw:min(1240px,calc(100vw - 2*max(5vw,16px)));width:var(--cw);margin:-88px auto 0;border-radius:32px;position:relative;z-index:2;box-shadow:0 24px 60px rgba(81,80,139,.28),0 2px 8px rgba(81,80,139,.12);padding:clamp(36px,5vw,64px) clamp(24px,5vw,64px);text-align:center}
+.final .wrap{max-width:820px}
+.final p{margin-inline:auto}
+.final .wm-row img{margin-inline:auto}
+.final .row{justify-content:center}
+#faq{padding-bottom:calc(clamp(48px,7vw,104px) + 88px)}
+footer{background:linear-gradient(rgba(242,245,255,.45),rgba(242,245,255,.45)),#ecebff url(hero.jpg) center/cover no-repeat;color:#3f3e78;font-size:15px;padding-top:0;display:flow-root}
+.fbar{border-bottom:1px solid rgba(81,80,139,.18);padding-top:44px}
+.flinks a{color:#3f3e78}
+.flinks a:hover{background:rgba(213,212,255,.7)}
+.soc.bottom a{color:#51508B}
+.soc.bottom a:hover{background:rgba(213,212,255,.7)}
+.fsmall{color:#4a4975}
 </style>
 </head>
 <body>
@@ -425,6 +432,9 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
   </div>
 </section>
 
+
+
+<footer>
 <section class="band final" id="note">
   <div class="wrap">
     <h2>You are allowed to be a work in progress.</h2>
@@ -437,10 +447,8 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
     </div>
   </div>
 </section>
-
-<footer>
   <div class="fbar">
-    <a class="fbrand" href="#home" aria-label="Elham Abdelsalam, back to top"><img src="assets/logo-lilac.png" width="800" height="295" alt="Elham Abdelsalam"></a>
+    <a class="fbrand" href="#home" aria-label="Elham Abdelsalam, back to top"><img src="assets/logo-purple.png" width="800" height="312" alt="Elham Abdelsalam"></a>
     <div class="flinks"><a href="#home">Home</a><a href="#about">About</a><a href="#work">Work with me</a><a href="#book">My Book</a><a class="fmail" href="mailto:theinspiringelham@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>theinspiringelham@gmail.com</a></div>
     <div class="soc bottom"><a href="https://www.instagram.com/theinspiredelham" target="_blank" rel="noopener" aria-label="Instagram: @theinspiredelham"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a><a href="https://www.facebook.com/theinspiredelham" target="_blank" rel="noopener" aria-label="Facebook: @theinspiredelham"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a><a href="https://www.youtube.com/@theinspiredelham" target="_blank" rel="noopener" aria-label="YouTube: @theinspiredelham"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a><a href="https://www.tiktok.com/@theinspiredelham" target="_blank" rel="noopener" aria-label="TikTok: @theinspiredelham"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a><a href="https://www.linkedin.com/in/theinspiredelham" target="_blank" rel="noopener" aria-label="LinkedIn: @theinspiredelham"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a><a href="https://wa.me/201148488498" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a></div>
   </div>

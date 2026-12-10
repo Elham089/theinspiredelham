@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Together, Positively Sensitive</title>
 <meta name="claude:search" content="A one-page website for a coaching practice for highly sensitive women, covering the coach's approach, a single session, a six-session journey and a signed Arabic book of letters to the inner child. It opens on a soft watercolour peony background in pale pink and lavender, with the page's blues and lilacs carried below. Visitors read the offers and browse frequently asked questions. Similar to a personal coaching or therapy practice homepage.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Meow+Script&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -222,7 +224,18 @@ details.more p{color:inherit}
 @media(max-width:900px) and (min-width:561px){.soc.top{display:none}}
 @media(max-width:560px){.soc.top{order:1;margin-inline-start:auto}.soc.top a{width:36px;height:36px}.links{order:2}}
 .flogo{width:200px;height:auto;display:block}
-/* footer */
+/* simple footer bar (Dec 10) */
+footer{background:#2e2d58;color:#D5D4FF;font-size:15px}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:18px max(5vw,16px);border-bottom:1px solid #45447a}
+.fbrand{line-height:0;flex:none}
+.fbrand img{height:52px;width:auto;display:block}
+.flinks{display:flex;flex-wrap:wrap;gap:4px}
+.flinks a{padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:600;color:#F2F5FF}
+.flinks a:hover{background:#45447a}
+.fbar .soc{margin-inline-start:auto}
+.fsmall{padding:14px max(5vw,16px) 18px;font-size:13.5px;color:#b9bbe8}
+@media(max-width:760px){.fbar .soc{margin-inline-start:0}}
+/* old footer */
 footer{background:#2e2d58;color:#D5D4FF;font-size:15px}
 footer .fg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
 footer b{color:#F2F5FF;font-family:Futura,"Futura PT",Jost,"Century Gothic",sans-serif;font-size:20px;font-weight:600}
@@ -242,7 +255,7 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
 
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#home" aria-label="Elham Abdelsalam, back to top"><img src="logo.png" width="402" height="162" alt="Elham Abdelsalam"></a>
+    <a class="brand" href="#home" aria-label="Elham Abdelsalam, back to top"><img src="assets/logo-purple.png" width="800" height="312" alt="Elham Abdelsalam"></a>
     <div class="links">
       <a href="#about">About</a><a href="#work">Work with me</a><a href="#book">The book</a><a href="#faq">FAQ</a><a class="navbtn" href="https://wa.me/201148488498?text=Hello%20Elham%2C%20I%27d%20like%20to%20book%20a%20single%20session." target="_blank" rel="noopener" data-pick="single">Book a session</a>
     </div>
@@ -440,30 +453,13 @@ footer .todo{background:#3b3a6e;color:#D5D4FF;border-color:#8197E5}
   </div>
 </section>
 
-<footer class="band">
-  <div class="wrap">
-    <div class="fg">
-      <div>
-        <p style="margin:0 0 14px"><img class="flogo" src="assets/logo-white.png" width="800" height="295" alt="Elham Abdelsalam"></p>
-      </div>
-      <div>
-        <ul>
-          <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#work">Work with me</a></li><li><a href="#book">The book</a></li>
-        </ul>
-      </div>
-      <div>
-        <p style="margin:0 0 12px">@theinspiredelham</p>
-        <div class="soc bottom"><a href="https://www.instagram.com/theinspiredelham" target="_blank" rel="noopener" aria-label="Instagram: @theinspiredelham"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a><a href="https://www.facebook.com/theinspiredelham" target="_blank" rel="noopener" aria-label="Facebook: @theinspiredelham"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a><a href="https://www.youtube.com/@theinspiredelham" target="_blank" rel="noopener" aria-label="YouTube: @theinspiredelham"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a><a href="https://www.tiktok.com/@theinspiredelham" target="_blank" rel="noopener" aria-label="TikTok: @theinspiredelham"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a><a href="https://www.linkedin.com/in/theinspiredelham" target="_blank" rel="noopener" aria-label="LinkedIn: @theinspiredelham"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a><a href="https://wa.me/201148488498" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a></div>
-        <ul style="margin-top:14px">
-          <li>Email: <a href="mailto:theinspiringelham@gmail.com">theinspiringelham@gmail.com</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="small">
-      <p>© <span id="yr"></span> Elham Abdelsalam. All rights reserved.</p>
-      <p style="margin:0">Coaching and psychoeducational services are not a substitute for professional psychological or psychiatric care.</p>
-    </div>
+<footer>
+  <div class="fbar">
+    <a class="fbrand" href="#home" aria-label="Elham Abdelsalam, back to top"><img src="assets/logo-lilac.png" width="800" height="295" alt="Elham Abdelsalam"></a>
+    <div class="flinks"><a href="#home">Home</a><a href="#about">About</a><a href="#work">Work with me</a><a href="#book">The book</a><a href="mailto:theinspiringelham@gmail.com">theinspiringelham@gmail.com</a></div>
+    <div class="soc bottom"><a href="https://www.instagram.com/theinspiredelham" target="_blank" rel="noopener" aria-label="Instagram: @theinspiredelham"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a><a href="https://www.facebook.com/theinspiredelham" target="_blank" rel="noopener" aria-label="Facebook: @theinspiredelham"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a><a href="https://www.youtube.com/@theinspiredelham" target="_blank" rel="noopener" aria-label="YouTube: @theinspiredelham"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a><a href="https://www.tiktok.com/@theinspiredelham" target="_blank" rel="noopener" aria-label="TikTok: @theinspiredelham"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a><a href="https://www.linkedin.com/in/theinspiredelham" target="_blank" rel="noopener" aria-label="LinkedIn: @theinspiredelham"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a><a href="https://wa.me/201148488498" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a></div>
   </div>
+  <div class="fsmall">© <span id="yr"></span> Elham Abdelsalam · Coaching and psychoeducational services are not a substitute for professional psychological or psychiatric care.</div>
 </footer>
 
 <script>

@@ -296,6 +296,15 @@ details.more>summary{padding:8px 0 8px 30px}
 .meet .about>div{margin-right:auto;margin-left:0}
 .fmail span{font-family:Jost,sans-serif}
 .offer .after{font-style:normal}
+/* Meet Elham (AR, Dec 10): intro beside the photo, the rest full width below it */
+.meet .about>div.meet-top,.meet .about>div.meet-full{margin:0}
+.meet .about>div.meet-top{max-width:min(640px,54%);margin-right:auto}
+.meet .about>div.meet-full{max-width:none}
+@media(min-width:761px){.meet-top{min-height:calc(var(--cw)*.496 + 64px - clamp(48px,7vw,104px))}}
+.meet-full p{max-width:none}
+.check.focus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 40px}
+.prin{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.meet .about>div.meet-top{max-width:none}.check.focus,.prin{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -328,22 +337,23 @@ details.more>summary{padding:8px 0 8px 30px}
 <section class="band meet" id="about" aria-label="تعرّفي على إلهام">
   <img class="meet-wm" src="../wordmark.png" width="508" height="156" alt="Together, Positively Sensitive" lang="en">
   <div class="wrap about">
-    <div>
+    <div class="meet-top">
       <h2>تعرّفي على إلهام عبدالسلام</h2>
-      <p>إن كنتِ أنتِ مَن تحمل الجميع وتلمّ شملهم، فأنا أفهم كم هو مُتعِب ألّا تجدي مكانًا لمشاعركِ أنتِ.</p>
       <p class="big">أؤمن أن النموّ الحقيقي يبدأ من علاقتنا بأنفسنا. تربية الذات قبل تربية الأبناء.</p>
-      <p class="creds">مستشارة تشجيع معتمدة · مُدرِّبة والدين في التأديب الإيجابي · كوتش صحة نفسية</p>
+      <p class="creds">مُقدِّمة دعم نفسي وتربوي معتمدة من <span lang="en" dir="ltr">Worldwide EC</span> ومن الجمعية الأمريكية للانضباط الإيجابي <span lang="en" dir="ltr">(PDA)</span></p>
+    </div>
+    <div class="meet-full">
       <p>أساعد النساء على الانتقال من لوم الذات إلى الرحمة بها، وإلى الثقة بالنفس وإحساس أعمق بالانتماء. يقوم عملي على علم النفس الأدلري، وعلى إيمان بسيط: الإنسان ينمو حين يشعر بالتشجيع والفهم والتواصل، وبأنه قادر. ومن خلال التثقيف النفسي والكوتشينج والتمارين التأمّلية والتعلّم بالتجربة، تتعلّمين طرقًا أرحم للتعامل مع الحياة، وتداوين الطريقة التي تربّيتِ بها، لتربّي أطفالكِ بشكل مختلف.</p>
       <h3 style="margin-top:24px">ما أركّز عليه</h3>
-      <ul class="check">
+      <ul class="check focus">
         <li>الرحمة بالذات والصحة النفسية للأشخاص شديدي الحساسية</li>
         <li>تربية الذات: كيف تشكّل تجارب الطفولة أنماطنا ونحن كبار</li>
-        <li>التأديب الإيجابي وعلاقة قائمة على الاحترام بين الأهل والأبناء</li>
+        <li>الانضباط الإيجابي وعلاقة قائمة على الاحترام بين الأهل والأبناء</li>
         <li>إدارة الضغوط بتقنيات الإتقان العاطفي في البرمجة اللغوية العصبية (NLP)</li>
       </ul>
       <div class="prin">
-        <div><b>الفهم قبل التغيير.</b><span>لا يمكنكِ أن تغيّري نمطًا لم تتعلّمي بعد كيف تتعرّفين عليه.</span></div>
-        <div><b>الرحمة قبل النقد.</b><span>لوم الذات نادرًا ما يصنع الأمان العاطفي الذي يحتاجه النموّ.</span></div>
+        <div><b>الفهم والتقبُّل قبل التغيير.</b><span>لا يمكنكِ أن تغيّري نمطًا لم تتعلّمي بعد كيف تتعرّفين عليه.</span></div>
+        <div><b>التراحم بدلًا من الجَلْد.</b><span>لوم الذات نادرًا ما يصنع الأمان العاطفي الذي يحتاجه النموّ.</span></div>
         <div><b>تربية الذات قبل تربية الأبناء.</b><span>الطريقة التي نعامل بها أنفسنا تنعكس على طريقة تعاملنا مع مَن نحب.</span></div>
       </div>
       <details class="more">

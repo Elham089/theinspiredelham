@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Order your signed copy · Together, Positively Sensitive</title>
-<meta name="claude:search" content="An order page for a signed Arabic book, with a short form for the dedication name, delivery address, number of copies and payment by cash on delivery or InstaPay. The form sends the order as a prefilled WhatsApp message. Soft watercolour peony background in lilac and twilight blue, with the book cover beside the form. Similar to a small shop checkout or preorder page.">
-<meta name="description" content="Order a signed copy of Elham Abdelsalam's book, with a handwritten dedication. Pay cash on delivery or by InstaPay.">
+<meta name="claude:search" content="An order page for a signed Arabic book, with a short form for the dedication name, delivery address, number of copies and payment in advance by InstaPay. The form sends the order as a prefilled WhatsApp message. Soft watercolour peony background in lilac and twilight blue, with the book cover beside the form. Similar to a small shop checkout or preorder page.">
+<meta name="description" content="Order a signed copy of Elham Abdelsalam's book, with a handwritten dedication. Paid in advance by InstaPay, sent by Egypt Post.">
 <link rel="alternate" hreflang="en" href="https://elham089.github.io/theinspiredelham/order.html">
 <link rel="alternate" hreflang="ar" href="https://elham089.github.io/theinspiredelham/ar/order.html">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -55,7 +55,7 @@
           </div>
           <label class="f">City / governorate<input name="city" autocomplete="address-level2" required></label>
           <label class="f">Full address<textarea name="address" autocomplete="street-address" placeholder="Street, building, floor, apartment, nearby landmark" required></textarea></label>
-          <span class="hint">Delivery: <span class="todo">Add delivery areas (all of Egypt?) and courier</span></span>
+          <span class="hint">Delivery: by Egypt Post, anywhere in Egypt. I post orders together in small batches, so your copy may wait a few days before it leaves: <span class="todo">Add usual waiting time</span></span>
         </fieldset>
 
         <fieldset class="sep">
@@ -63,9 +63,10 @@
           <div class="f lbl">Number of copies
             <div class="qty"><button type="button" data-step="-1" aria-label="One copy less">−</button><input name="copies" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="Number of copies"><button type="button" data-step="1" aria-label="One copy more">+</button></div>
           </div>
-          <div role="radiogroup" aria-label="How would you like to pay?" class="pay">
-            <label><input type="radio" name="pay" value="Cash on delivery" checked><span><b>Cash on delivery</b><span>Pay the courier when your copy arrives.</span></span></label>
-            <label><input type="radio" name="pay" value="InstaPay"><span><b>InstaPay</b><span>I'll send you the InstaPay details on WhatsApp.</span></span></label>
+          <div class="ipay">
+            <b>Payment: InstaPay, in advance</b>
+            <span>Transfer the total below, then send me the transfer screenshot with your order.</span>
+            <div class="iprow"><span id="ipLink"></span><span>InstaPay address: <span id="ipa" dir="ltr"></span></span></div>
           </div>
           <div class="sum" aria-live="polite">
             <div><span>Book × <b id="n">1</b></span><span id="sub"></span></div>
@@ -74,15 +75,16 @@
           </div>
         </fieldset>
 
+        <label class="paid"><input type="checkbox" name="paid"> I've transferred the total by InstaPay and have the screenshot ready.</label>
         <p class="err" id="err" role="alert"></p>
         <button class="btn" type="submit"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Send my order on WhatsApp</button>
-        <p class="after">This opens WhatsApp with your order written out. Nothing is charged now: I'll reply to confirm the total and delivery date.</p>
+        <p class="after">This opens WhatsApp with your order written out. Please attach your transfer screenshot there. Once I confirm the payment, your copy joins the next batch.</p>
       </form>
 
       <ol class="next" aria-label="What happens next">
-        <li><span><b>You send your order</b> on WhatsApp.</span></li>
-        <li><span><b>I confirm</b> the total and when it will arrive.</span></li>
-        <li><span><b>I sign it and write your dedication</b>, then it's on its way to you.</span></li>
+        <li><span><b>Transfer the total</b> by InstaPay.</span></li>
+        <li><span><b>Send your order and the screenshot</b> on WhatsApp.</span></li>
+        <li><span><b>I sign it and write your dedication</b>, then post it with the next batch by Egypt Post.</span></li>
       </ol>
     </div>
   </div>
@@ -101,6 +103,9 @@ const PRICE = null;      // price of one copy
 const SHIPPING = null;   // delivery cost per order
 const CUR = 'EGP';
 const WA = '201148488498';
+const INSTAPAY_LINK = null;    // your InstaPay payment link, e.g. 'https://ipn.eg/S/...'
+const INSTAPAY_ADDRESS = null; // e.g. 'name@instapay'
+
 
 const f = document.getElementById('order'), q = f.copies, err = document.getElementById('err');
 const pill = t => `<span class="todo">${t}</span>`;
@@ -114,6 +119,9 @@ function total(){
 }
 f.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { q.value = (parseInt(q.value,10)||1) + +b.dataset.step; total(); });
 q.oninput = q.onchange = total; total();
+document.getElementById('ipLink').innerHTML = INSTAPAY_LINK ? '' : pill('Add InstaPay payment link');
+if (INSTAPAY_LINK) { const a = document.createElement('a'); a.className = 'btn ghost'; a.href = INSTAPAY_LINK; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Pay with InstaPay'; document.getElementById('ipLink').appendChild(a); }
+const ipa = document.getElementById('ipa'); if (INSTAPAY_ADDRESS) ipa.textContent = INSTAPAY_ADDRESS; else ipa.innerHTML = pill('Add your InstaPay address');
 
 f.onsubmit = e => {
   e.preventDefault();
@@ -122,6 +130,7 @@ f.onsubmit = e => {
   need.forEach(([k]) => f[k].setAttribute('aria-invalid', !f[k].value.trim()));
   const digits = f.phone.value.replace(/\D/g,'');
   if (f.phone.value.trim() && digits.length < 10) { miss.push(['phone','a full phone number']); f.phone.setAttribute('aria-invalid', true); }
+  if (!f.paid.checked) miss.push(['paid','the InstaPay transfer']);
   if (miss.length) { err.textContent = 'Just missing ' + miss.map(m=>m[1]).join(', ') + '.'; err.classList.add('on'); f[miss[0][0]].focus(); return; }
   err.classList.remove('on');
   const v = k => f[k].value.trim();
@@ -131,7 +140,7 @@ f.onsubmit = e => {
     'Dedication for: ' + v('dedicate'),
     v('note') ? 'For the dedication: ' + v('note') : null,
     'Copies: ' + q.value,
-    'Payment: ' + f.pay.value,
+    'Payment: InstaPay, paid in advance (screenshot attached)',
     '',
     'Name: ' + v('name'),
     'Phone: ' + v('phone'),

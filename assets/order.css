@@ -62,6 +62,13 @@ input[aria-invalid=true]{border-color:#b4577a}
 .pay b{display:block;font-weight:600}
 .pay span{font-size:14px;color:var(--soft)}
 
+/* InstaPay, prepaid */
+.ipay{display:grid;gap:6px;padding:16px 18px;border:1.5px solid var(--tw);border-radius:16px;background:#e9e9ff}
+.ipay>span{font-size:15px;color:var(--soft)}
+.iprow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:6px;font-size:15px}
+.ipay .btn{min-height:44px;padding:8px 20px;background:#fff;color:var(--tw);border-color:var(--tw)}
+.paid{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;cursor:pointer}
+.paid input{width:20px;height:20px;min-height:0;margin:4px 0 0;flex:none;accent-color:var(--tw)}
 /* total + send */
 .sum{background:#eef0ff;border-radius:16px;padding:14px 18px;display:grid;gap:6px;font-size:16px}
 .sum div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}

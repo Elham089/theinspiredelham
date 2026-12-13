@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>اطلبي نسختكِ الموقّعة · Together, Positively Sensitive</title>
-<meta name="claude:search" content="An Arabic, right-to-left order page for a signed book, with a short form for the dedication name, delivery address, number of copies and payment by cash on delivery or InstaPay. The form sends the order as a prefilled WhatsApp message. Soft watercolour peony background in lilac and twilight blue. Similar to a small shop checkout or preorder page.">
-<meta name="description" content="اطلبي نسخة موقّعة من كتاب «أقول لطفلتي» لإلهام عبدالسلام، مع إهداء مكتوب بخط اليد. الدفع عند الاستلام أو عبر إنستاباي.">
+<meta name="claude:search" content="An Arabic, right-to-left order page for a signed book, with a short form for the dedication name, delivery address, number of copies and payment in advance by InstaPay. The form sends the order as a prefilled WhatsApp message. Soft watercolour peony background in lilac and twilight blue. Similar to a small shop checkout or preorder page.">
+<meta name="description" content="اطلبي نسخة موقّعة من كتاب «أقول لطفلتي» لإلهام عبدالسلام، مع إهداء مكتوب بخط اليد. الدفع مقدّمًا عبر إنستاباي، والشحن بالبريد المصري.">
 <link rel="alternate" hreflang="en" href="https://elham089.github.io/theinspiredelham/order.html">
 <link rel="alternate" hreflang="ar" href="https://elham089.github.io/theinspiredelham/ar/order.html">
 <link rel="icon" type="image/png" href="../favicon.png">
@@ -55,7 +55,7 @@
           </div>
           <label class="f">المدينة / المحافظة<input name="city" autocomplete="address-level2" required></label>
           <label class="f">العنوان بالتفصيل<textarea name="address" autocomplete="street-address" placeholder="الشارع، رقم العمارة، الدور، الشقة، علامة مميزة" required></textarea></label>
-          <span class="hint">التوصيل: <span class="todo">أضيفي مناطق التوصيل (كل مصر؟) وشركة الشحن</span></span>
+          <span class="hint">التوصيل: بالبريد المصري، لكل محافظات مصر. أرسل الطلبات معًا على دفعات صغيرة، فقد تنتظر نسختكِ بضعة أيام قبل أن تخرج: <span class="todo">أضيفي مدة الانتظار المعتادة</span></span>
         </fieldset>
 
         <fieldset class="sep">
@@ -63,9 +63,10 @@
           <div class="f lbl">عدد النسخ
             <div class="qty"><button type="button" data-step="-1" aria-label="نسخة أقل">−</button><input name="copies" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="عدد النسخ"><button type="button" data-step="1" aria-label="نسخة أكثر">+</button></div>
           </div>
-          <div role="radiogroup" aria-label="كيف تحبين أن تدفعي؟" class="pay">
-            <label><input type="radio" name="pay" value="الدفع عند الاستلام" checked><span><b>الدفع عند الاستلام</b><span>تدفعين لمندوب الشحن عند وصول النسخة.</span></span></label>
-            <label><input type="radio" name="pay" value="إنستاباي"><span><b>إنستاباي</b><span>سأرسل لكِ بيانات إنستاباي على واتساب.</span></span></label>
+          <div class="ipay">
+            <b>الدفع: إنستاباي، مقدّمًا</b>
+            <span>حوّلي الإجمالي المكتوب بالأسفل، ثم أرسلي لي صورة التحويل مع طلبكِ.</span>
+            <div class="iprow"><span id="ipLink"></span><span>عنوان إنستاباي: <span id="ipa" dir="ltr"></span></span></div>
           </div>
           <div class="sum" aria-live="polite">
             <div><span>الكتاب × <b id="n">١</b></span><span id="sub"></span></div>
@@ -74,15 +75,16 @@
           </div>
         </fieldset>
 
+        <label class="paid"><input type="checkbox" name="paid"> حوّلتُ الإجمالي عبر إنستاباي، وصورة التحويل معي.</label>
         <p class="err" id="err" role="alert"></p>
         <button class="btn" type="submit"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>أرسلي طلبكِ على واتساب</button>
-        <p class="after">سيفتح واتساب وفيه طلبكِ مكتوبًا. لن تدفعي شيئًا الآن: سأرد عليكِ لتأكيد الإجمالي وموعد التوصيل.</p>
+        <p class="after">سيفتح واتساب وفيه طلبكِ مكتوبًا. أرفقي صورة التحويل هناك، وبعد أن أؤكد وصول المبلغ تنضم نسختكِ إلى الدفعة القادمة.</p>
       </form>
 
       <ol class="next" aria-label="ماذا يحدث بعد ذلك">
-        <li><span><b>ترسلين طلبكِ</b> على واتساب.</span></li>
-        <li><span><b>أؤكد لكِ</b> الإجمالي وموعد الوصول.</span></li>
-        <li><span><b>أوقّع النسخة وأكتب الإهداء</b>، ثم تبدأ طريقها إليكِ.</span></li>
+        <li><span><b>حوّلي الإجمالي</b> عبر إنستاباي.</span></li>
+        <li><span><b>أرسلي طلبكِ وصورة التحويل</b> على واتساب.</span></li>
+        <li><span><b>أوقّع النسخة وأكتب الإهداء</b>، ثم أرسلها مع الدفعة القادمة بالبريد المصري.</span></li>
       </ol>
     </div>
   </div>
@@ -101,6 +103,9 @@ const PRICE = null;      // سعر النسخة الواحدة
 const SHIPPING = null;   // تكلفة التوصيل للطلب
 const CUR = 'جنيه';
 const WA = '201148488498';
+const INSTAPAY_LINK = null;    // لينك الدفع على إنستاباي، مثل 'https://ipn.eg/S/...'
+const INSTAPAY_ADDRESS = null; // مثل 'name@instapay'
+
 
 const f = document.getElementById('order'), q = f.copies, err = document.getElementById('err');
 const ar = n => n.toLocaleString('ar-EG');
@@ -115,6 +120,9 @@ function total(){
 }
 f.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { q.value = (parseInt(q.value,10)||1) + +b.dataset.step; total(); });
 q.oninput = q.onchange = total; total();
+document.getElementById('ipLink').innerHTML = INSTAPAY_LINK ? '' : pill('أضيفي لينك الدفع على إنستاباي');
+if (INSTAPAY_LINK) { const a = document.createElement('a'); a.className = 'btn ghost'; a.href = INSTAPAY_LINK; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'ادفعي عبر إنستاباي'; document.getElementById('ipLink').appendChild(a); }
+const ipa = document.getElementById('ipa'); if (INSTAPAY_ADDRESS) ipa.textContent = INSTAPAY_ADDRESS; else ipa.innerHTML = pill('أضيفي عنوان إنستاباي');
 
 f.onsubmit = e => {
   e.preventDefault();
@@ -123,6 +131,7 @@ f.onsubmit = e => {
   need.forEach(([k]) => f[k].setAttribute('aria-invalid', !f[k].value.trim()));
   const digits = f.phone.value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
   if (f.phone.value.trim() && digits.length < 10) { miss.push(['phone','رقم موبايل كامل']); f.phone.setAttribute('aria-invalid', true); }
+  if (!f.paid.checked) miss.push(['paid','تأكيد التحويل']);
   if (miss.length) { err.textContent = 'ناقص فقط: ' + miss.map(m=>m[1]).join('، ') + '.'; err.classList.add('on'); f[miss[0][0]].focus(); return; }
   err.classList.remove('on');
   const v = k => f[k].value.trim();
@@ -132,7 +141,7 @@ f.onsubmit = e => {
     'الإهداء باسم: ' + v('dedicate'),
     v('note') ? 'عن الإهداء: ' + v('note') : null,
     'عدد النسخ: ' + q.value,
-    'طريقة الدفع: ' + f.pay.value,
+    'الدفع: إنستاباي مقدّمًا (صورة التحويل مرفقة)',
     '',
     'الاسم: ' + v('name'),
     'الموبايل: ' + v('phone'),
